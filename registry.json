@@ -9,8 +9,8 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.1",
-      "notes": "修复安卓新版本更新推送 403 限流/超时失效（7 线国内镜像并发竞速）；修复底部胶囊进设置自动加载热更新清单",
+      "version": "1.2.2",
+      "notes": "新增启动后后台静默自动热更新（不弹窗、不打断听歌）；修复安卓更新推送 7 线国内镜像并发竞速",
       "files": [
         {
           "target": "api.js",
@@ -27,8 +27,8 @@
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "7bbf62f2059b8606e9449fcdcca538cbf6881e45923c76ac91b7a71fb2c69c44",
-          "bytes": 1392428
+          "sha256": "cf2002308aadcd97e4b6aa17368a3179de3b846e270fbe0ecb22d232220b106b",
+          "bytes": 1395165
         },
         {
           "target": "index.html",
@@ -987,5 +987,5 @@
       ]
     }
   ],
-  "revision": 12
+  "revision": 13
 }
