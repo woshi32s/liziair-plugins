@@ -35,6 +35,14 @@ function sha256(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
+function computeModuleContentHash(fileEntries) {
+  const lines = (fileEntries || [])
+    .filter((f) => f && f.target && f.sha256)
+    .map((f) => `${String(f.target).replace(/\\/g, '/').replace(/^\/+/, '')}:${String(f.sha256).toLowerCase()}`)
+    .sort();
+  return lines.length ? crypto.createHash('sha256').update(lines.join('\n'), 'utf8').digest('hex') : '';
+}
+
 function bumpPatch(ver) {
   const parts = String(ver || '1.2.0').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
   while (parts.length < 3) parts.push(0);
@@ -156,21 +164,23 @@ for (const def of manifest.modules) {
     totalFiles++;
   }
 
-  let version = (prev && prev.version) || manifest.appVersion || '1.2.0';
-  if (args.includes('--reset-baseline')) {
-    version = manifest.appVersion || '1.2.0';
-  } else if (forceBumpIds.has(def.id) || (prev && contentChanged)) {
-    version = bumpPatch(version);
-    changedCount++;
+  const contentHash = computeModuleContentHash(fileEntries);
+  const baseVersion = manifest.appVersion || '1.2.0';
+  /* 以后每次热更新默认保持版本号不变（通过 contentHash 静默比对触发更新）；仅显式传 --bump 时递增 */
+  let version = baseVersion;
+  if (forceBumpIds.has(def.id)) {
+    version = bumpPatch((prev && prev.version) || baseVersion);
   }
+  if (contentChanged) changedCount++;
 
   nextModules.push({
     id: def.id,
     name: def.name,
     scope: def.scope || 'tools',
     platform: def.platform || 'all',
-    minAppVersion: def.minAppVersion || manifest.appVersion || '1.2.0',
+    minAppVersion: def.minAppVersion || baseVersion,
     version,
+    contentHash,
     notes: def.notes || '',
     files: fileEntries,
   });
@@ -181,7 +191,18 @@ registry.updatedAt = new Date().toISOString().slice(0, 10);
 registry.modules = nextModules;
 fs.writeFileSync(REGISTRY_FILE, JSON.stringify(registry, null, 2) + '\n', 'utf8');
 
-console.log(`[sync] 完成：revision=${registry.revision}，${nextModules.length} 个热更模块，共 ${totalFiles} 个文件，版本号递增 ${changedCount} 项`);
+if (args.includes('--write-baseline')) {
+  const baseline = {
+    appVersion: manifest.appVersion || '1.2.0',
+    generatedAt: new Date().toISOString(),
+    modules: Object.fromEntries(nextModules.map((m) => [m.id, m.contentHash])),
+  };
+  const baselinePath = path.join(SRC_ROOT, 'desktop', 'hot-baseline.json');
+  fs.writeFileSync(baselinePath, JSON.stringify(baseline, null, 2) + '\n', 'utf8');
+  console.log(`[sync] 已写入内置基线指纹：${baselinePath}（${nextModules.length} 项）`);
+}
+
+console.log(`[sync] 完成：revision=${registry.revision}，${nextModules.length} 个热更模块，共 ${totalFiles} 个文件，内容变动 ${changedCount} 项（版本号保持 ${manifest.appVersion || '1.2.0'} 不变）`);
 
 if (args.includes('--purge')) {
   const https = await import('node:https');

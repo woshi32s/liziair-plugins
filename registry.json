@@ -9,7 +9,8 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.2",
+      "version": "1.2.0",
+      "contentHash": "70cfe52841897f30c97fa544cfa654f68de9b7cdea55d63d5c8954ea2b269316",
       "notes": "新增启动后后台静默自动热更新（不弹窗、不打断听歌）；修复安卓更新推送 7 线国内镜像并发竞速",
       "files": [
         {
@@ -27,8 +28,8 @@
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "cf2002308aadcd97e4b6aa17368a3179de3b846e270fbe0ecb22d232220b106b",
-          "bytes": 1395165
+          "sha256": "2b558db58ff6dcb323f643dc02b33376fca0d4929c7524c118df7e1493630fd1",
+          "bytes": 1395483
         },
         {
           "target": "index.html",
@@ -57,6 +58,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "0ac7165a8bb63064a7162750ae0f94a428c619106e185e0a7e3de1962bff8fe0",
       "notes": "真实笔顺与书法字体融合渲染形态",
       "files": [
         {
@@ -74,6 +76,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "73f4c01fc54e6554acf7107f725340a6da6f7e8be5406549be5bb5d2e7f65e23",
       "notes": "支持后台渲染、实时进度与防卡死导出界面",
       "files": [
         {
@@ -109,6 +112,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "2e472c8e8f4967a266722903d019f619244509861de04d706e6b7e31121e2be8",
       "notes": "极速单次 44.1kHz 解码与空闲自动预分离下一首",
       "files": [
         {
@@ -138,6 +142,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "2e420f7d0b9f42c9a615dc0a757b7ea10d4a553dc05e94e910314f518d14b878",
       "notes": "支持丝滑滑杆拖动旋转与直接角度操控",
       "files": [
         {
@@ -161,6 +166,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "3a97c969a599ccc2e874880bcaccdfe026727067c9bf8bbbfaa0c66d26b8dd25",
       "notes": "3D 空间声场定位与交互面板",
       "files": [
         {
@@ -196,6 +202,7 @@
       "platform": "desktop",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "4845675733076a87526128c8965e714fc3aec0c8736c6eb8222a53432d7a52cf",
       "notes": "桌面动态壁纸管理与预览页",
       "files": [
         {
@@ -225,6 +232,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "697d3022f0a343548b9f59f2142351d3ec678af66bef6e3e6ebfba7da7bb55f0",
       "notes": "歌曲两两对决淘汰赛",
       "files": [
         {
@@ -254,6 +262,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "05fd2e97b0505d18cb3a715bf5246df8e44a8fbf949beddaed02e9242fce0685",
       "notes": "插件仓库浏览、安装与本地导入界面",
       "files": [
         {
@@ -277,6 +286,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "0e47943c55cf8884c5a201340c45caca7a980a035615be043b8c16dc32920a52",
       "notes": "视觉参数与创作面板",
       "files": [
         {
@@ -300,6 +310,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "26b546b51316f3929c3e0ac72f453e0f3e8c71c49747f62475cf0a9c4c2f610f",
       "notes": "双盘打碟与实时效果器",
       "files": [
         {
@@ -335,6 +346,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "538e1df49140ca09a9d1f3addc62cab37436b2abb4f16fe115daea0ba99ed46a",
       "notes": "专辑、歌手、歌单与本地曲库浏览模块",
       "files": [
         {
@@ -394,6 +406,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "e3017de24e3de63b8ff22eeaefdb442a26a499153e0495924b07c04ae79ce4bc",
       "notes": "跨平台歌单导入导出工具",
       "files": [
         {
@@ -417,6 +430,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "984f0b92ac58e82a78136c123ed9a46c30127b68be281cee5eceeb7bdced97e0",
       "notes": "均衡器、空间混响与音质调节面板",
       "files": [
         {
@@ -452,6 +466,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "56b2b92e82fa94e6349995443a02b93385e3ce37a81507963c83bf89bf7e8e1e",
       "notes": "底栏抽屉、播放布局、定时关闭、唤醒音量与播放队列",
       "files": [
         {
@@ -523,6 +538,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "42f49645c166b5f73e6b4b0b4516a7e620dd1d511173148b55e7e8cc862652cc",
       "notes": "内置风格主题样式集合",
       "files": [
         {
@@ -606,6 +622,7 @@
       "platform": "android",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "dcc89373473b92051811e57025ecbeb9cb7737c1241d3d0064fdf5f9c986d225",
       "notes": "Android 手机端主页面、胶囊抽屉比例与触屏适配样式",
       "files": [
         {
@@ -653,6 +670,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "84c07cfe79ee6d4cd861d43ccca358ed6f2f4fd06ad720343d1c358768245fe3",
       "notes": "全屏形态长廊浏览与预览页（去编号、常显操作键）",
       "files": [
         {
@@ -682,6 +700,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "131124c14d7ad49b43dca3435508212c6a8c1f4d243e1995b31f70d2a6b664ff",
       "notes": "大厅动效背景、工具背景与氛围白噪音",
       "files": [
         {
@@ -879,6 +898,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "c150c55884e97e6ceeb354555de1391cae4b602f8773460fa7424da5cbf6c7a5",
       "notes": "QQ 音乐边车接口解析脚本（热更后自动无感重启边车）",
       "files": [
         {
@@ -896,6 +916,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "49191d0fc87c954c7b57283f27a968a5ed964ab706e78af28e6b3b59410a2808",
       "notes": "网易云扫码登录与接口边车脚本",
       "files": [
         {
@@ -919,6 +940,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "def221ba314d321589a67d684b3420dae53aa9cebb9a16be2cefed12cf460591",
       "notes": "酷狗普通版/概念版边车接口脚本",
       "files": [
         {
@@ -936,6 +958,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "459b92fdad1f35072e8a036cb7149b39e93284611ccea7fc45e638614bbd01b9",
       "notes": "汽水音乐边车与扫码脚本",
       "files": [
         {
@@ -959,6 +982,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "22b36bf33514659d393f3d5b62f3a09ed32010f56a910b554d92467c90f6aca5",
       "notes": "波点音乐边车接口脚本",
       "files": [
         {
@@ -976,6 +1000,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
+      "contentHash": "606c72bdfeaaaf1b6e8483673cd7b0d0edb94b522b65c8d822b537b624d8cd74",
       "notes": "酷我音乐零依赖边车脚本",
       "files": [
         {
@@ -987,5 +1012,5 @@
       ]
     }
   ],
-  "revision": 13
+  "revision": 14
 }
