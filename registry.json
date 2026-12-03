@@ -10,7 +10,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "715c2cad16740f166a41be9e19d2cd0ba991e2de5ff90e8ae1fd47b45d187a7b",
+      "contentHash": "3e17fe491140e2d83d6dd3d97f3339dd6f55147559301ef5170b7e565ab05213",
       "notes": "热更新补丁指纹进诊断日志与关于页小字，版本号保持 1.2.0 不变即可精准追踪补丁状态",
       "files": [
         {
@@ -28,8 +28,8 @@
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "cb4fc3967704364468580303c1a1a184f81070694fd01c96aae1854812d45692",
-          "bytes": 1400792
+          "sha256": "0c4ae42d274972dc3cb332c94184c844887094ff7e4c8046475ad95a947798ec",
+          "bytes": 1401516
         },
         {
           "target": "index.html",
@@ -898,14 +898,14 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "91cf71c2ec8639c4cbf16f405c5ef2a767a68ed6f1e9af1e7bf94253f5ed0b2c",
+      "contentHash": "3d14250dbb2953e64253a1bf6e73e0f2b9088f7f526d920c51336ed1466b2cec",
       "notes": "完整支持 MP3 ID3v2（v2.2/v2.3/v2.4）歌名/歌手/专辑、内嵌封面与 USLT/SYLT 内嵌歌词（兼容 UTF-8/UTF-16/GBK）",
       "files": [
         {
           "target": "local/lib.js",
           "path": "modules/ui-local-music/local/lib.js",
-          "sha256": "8bd5a383a43d553d515935b1e3e5ef7ac013b0e309994d8d7c5441c9d6072408",
-          "bytes": 47595
+          "sha256": "b0b411089ffa397efc94054d7c608a98147729515b6fa6413f350a77866b5223",
+          "bytes": 50702
         },
         {
           "target": "local/local.css",
@@ -1042,5 +1042,5 @@
       ]
     }
   ],
-  "revision": 15
+  "revision": 16
 }
