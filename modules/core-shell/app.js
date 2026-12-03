@@ -458,24 +458,14 @@
     }</span>`;
   }
 
-  /* 暗黑画报大卡元数据：极克制的杂志英文眉标 + 深暗影棚定向光氛（零图标框、零水印杂噪） */
-  const TOOL_POSTER_META = {
-    stage:       { kicker: 'VISUAL GALLERY', tone: '210, 220, 240', pos: '86% 18%' },
-    myalbums:    { kicker: 'VINYL ARCHIVE',  tone: '220, 195, 165', pos: '82% 20%' },
-    videoexport: { kicker: 'CINEMA EXPORT',  tone: '214, 158, 92',  pos: '88% 12%' },
-    sing:        { kicker: 'VOCAL STUDIO',   tone: '206, 98, 126',  pos: '86% 16%' },
-    spatial:     { kicker: 'SPATIAL 3D',     tone: '104, 168, 218', pos: '84% 14%' },
-    ringescape:  { kicker: 'ZEN ESCAPE',     tone: '132, 138, 214', pos: '88% 18%' },
-    wallpaper:   { kicker: 'LIVE CANVAS',    tone: '92, 178, 154',  pos: '84% 16%' },
-    worldcup:    { kicker: 'TRACK ARENA',    tone: '204, 128, 86',  pos: '86% 14%' },
-    lab:         { kicker: 'DJ CONSOLE',     tone: '154, 122, 206', pos: '88% 16%' },
-    studio:      { kicker: 'PARTICLE LAB',   tone: '116, 158, 196', pos: '85% 14%' },
-    migrate:     { kicker: 'PLAYLIST SYNC',  tone: '106, 174, 148', pos: '86% 18%' },
-    _default:    { kicker: 'EXTENSION',      tone: '168, 176, 192', pos: '86% 16%' },
-  };
-
   function renderToolMetaLegend() {
-    return '';
+    const order = ['stage', 'desktop', 'mobile', 'audio', 'standalone'];
+    return `<div class="tp-legend" aria-label="图标分类说明">${
+      order.map((k) => {
+        const m = TP_TAG_META[k];
+        return `<span class="tp-legend__item is-${k}" title="${toolsEsc(m.title)}">${m.svg}<span>${m.label}</span></span>`;
+      }).join('')
+    }</div>`;
   }
 
   function toolsPluginKindLabel(item) {
@@ -602,12 +592,6 @@
 
     const recentCovers = toolsRecentCovers(2);
 
-    /* 暗黑画报展陈主题 */
-    host.dataset.tpStyle = 'poster';
-    if (el.viewTools) {
-      el.viewTools.dataset.tpStyle = 'poster';
-    }
-
     /* ---- 紧凑型形态小徽标（取代原本占据大半屏的 16:9.5 大缩略图） ---- */
     const renderStageMiniIcon = (it) => {
       const accent = /^#[0-9a-f]{3,8}$/i.test(String(it.accent || '')) ? it.accent : '#3d8bfa';
@@ -634,52 +618,49 @@
 
     const renderHeroCard = (t) => {
       const isStage = t.id === 'stage';
-      const poster = TOOL_POSTER_META[t.id] || TOOL_POSTER_META._default;
+      const meta = toolsItemMeta(t, false);
       const hotBadge = renderHotBadge(t.id);
-      const coverUrl = isStage
-        ? '/forms-labs/previews/504.jpg'
-        : (recentCovers[0] || '/forms-labs/previews/001.jpg');
+      const mediaHtml = isStage
+        ? `<div class="tp-hero__strip" aria-hidden="true">
+             <img src="/forms-labs/previews/504.jpg" alt="" loading="lazy">
+             <img src="/forms-labs/previews/681.jpg" alt="" loading="lazy">
+             <img src="/forms-labs/previews/519.jpg" alt="" loading="lazy">
+           </div>`
+        : `<div class="tp-hero__print" aria-hidden="true">
+             ${recentCovers[0]
+               ? `<img class="tp-hero__cover" src="${toolsEsc(recentCovers[0])}" alt="" loading="lazy">`
+               : `<img class="tp-hero__cover" src="/forms-labs/previews/001.jpg" alt="" loading="lazy">`}
+             <span class="tp-hero__disc"></span>
+           </div>`;
       return `
-        <button class="tp-hero tp-poster tp-poster--hero" type="button" data-tool="${toolsEsc(t.id)}" style="--tp-tone:${poster.tone};--tp-lpos:${poster.pos}">
-          <span class="tp-poster__bg" aria-hidden="true">
-            <img class="tp-poster__img" src="${toolsEsc(coverUrl)}" alt="" loading="lazy">
-            <span class="tp-poster__vignette"></span>
-          </span>
-          <span class="tp-poster__top">
-            <span class="tp-poster__kicker">${toolsEsc(poster.kicker)}</span>
-            <span class="tp-poster__right">
+        <button class="tp-hero" type="button" data-tool="${toolsEsc(t.id)}">
+          ${mediaHtml}
+          <div class="tp-hero__copy">
+            <span class="tp-hero__row">
+              <span class="tp-hero__title">${toolsEsc(t.name)}</span>
+              ${renderToolMetaTags(meta)}
               ${hotBadge}
               <span class="tp-hero__go" aria-hidden="true">↗</span>
             </span>
-          </span>
-          <span class="tp-poster__bottom">
-            <span class="tp-hero__title">${toolsEsc(t.name)}</span>
             <span class="tp-hero__desc">${toolsEsc(t.desc || '')}</span>
-          </span>
+          </div>
         </button>`;
     };
 
-    /* ---- 左栏：暗黑画报大卡（大留白 + 暗调定向光氛 + 左下精排文字） ---- */
+    /* ---- 左栏：统一功能卡片（恢复原版干净排版，仅保留温柔入场与交互动效） ---- */
     const renderBuiltinCard = (t) => {
-      const poster = TOOL_POSTER_META[t.id] || TOOL_POSTER_META._default;
+      const meta = toolsItemMeta(t, false);
       const devBadge = t.devOnly ? '<span class="tp-card__dev">Dev</span>' : '';
       const hotBadge = renderHotBadge(t.id);
       return `
-        <button class="tp-card tp-poster" type="button" data-tool="${toolsEsc(t.id)}" style="--tp-tone:${poster.tone};--tp-lpos:${poster.pos}">
-          <span class="tp-poster__aura" aria-hidden="true"></span>
-          <span class="tp-poster__arc" aria-hidden="true"></span>
-          <span class="tp-poster__top">
-            <span class="tp-poster__kicker">${toolsEsc(poster.kicker)}</span>
-            <span class="tp-poster__right">
-              ${devBadge}
-              ${hotBadge}
-              <span class="tp-card__go" aria-hidden="true">↗</span>
-            </span>
+        <button class="tp-card" type="button" data-tool="${toolsEsc(t.id)}">
+          <span class="tp-card__head">
+            <span class="tp-card__name">${toolsEsc(t.name)}</span>${devBadge}
+            ${renderToolMetaTags(meta)}
+            ${hotBadge}
+            <span class="tp-card__go" aria-hidden="true">↗</span>
           </span>
-          <span class="tp-poster__bottom">
-            <span class="tp-card__name">${toolsEsc(t.name)}</span>
-            <span class="tp-card__desc">${toolsEsc(t.desc || '')}</span>
-          </span>
+          <span class="tp-card__desc">${toolsEsc(t.desc || '')}</span>
         </button>`;
     };
 

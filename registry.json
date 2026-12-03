@@ -41,8 +41,8 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.5",
-      "notes": "「更多」升级为暗黑画报大卡（纯黑实底 + 影棚定向光氛 + 左下杂志精排 + 温柔垂落入场）",
+      "version": "1.2.6",
+      "notes": "「更多」恢复原版干净暗色卡片外观，仅保留温柔上方垂落入场与轻柔悬浮/点击动效",
       "files": [
         {
           "target": "api.js",
@@ -53,14 +53,14 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "3587fd9531569acc8b3530b027b08247a124e3370110d51ad2b7fcabaed3995c",
-          "bytes": 539855
+          "sha256": "23101f1a02d52ee96eab67b63efded4bd7f357d0122a360cc2d16daaf7a8718f",
+          "bytes": 530093
         },
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "131d7189f11ab09e49a1b833169a262952adee45fbdb3501bb414cf4638e3341",
-          "bytes": 1390863
+          "sha256": "55394f14bc12c0e9f2e4af6c72d94ec1940eb03ae200f1b13e2adb9c9a2e5767",
+          "bytes": 1389614
         },
         {
           "target": "index.html",
@@ -990,5 +990,5 @@
       ]
     }
   ],
-  "revision": 7
+  "revision": 8
 }

@@ -7,7 +7,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "notes": "「更多」升级为暗黑画报大卡（纯黑实底 + 影棚定向光氛 + 左下杂志精排 + 温柔垂落入场）",
+      "notes": "「更多」恢复原版干净暗色卡片外观，仅保留温柔上方垂落入场与轻柔悬浮/点击动效",
       "sources": [
         "public/index.html",
         "public/app.js",
