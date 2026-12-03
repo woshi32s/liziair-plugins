@@ -458,14 +458,127 @@
     }</span>`;
   }
 
+  const TOOLS_STYLE_KEY = 'lizi.tools.cardStyle';
+  const TOOLS_CARD_STYLES = [
+    { id: 'swiss', short: '精工水印', name: '方案 A · 瑞士精工水印' },
+    { id: 'glass', short: '液态透光', name: '方案 B · 液态随歌透光' },
+    { id: 'bento', short: 'Bento 画报', name: '方案 C · Bento 错落画报' },
+  ];
+  let toolsCardStyle = (() => {
+    try {
+      const s = localStorage.getItem(TOOLS_STYLE_KEY);
+      if (TOOLS_CARD_STYLES.some((x) => x.id === s)) return s;
+    } catch { /* ignore */ }
+    return 'swiss';
+  })();
+
+  function getToolsStyleMeta(id) {
+    return TOOLS_CARD_STYLES.find((x) => x.id === id) || TOOLS_CARD_STYLES[0];
+  }
+
+  function cycleToolsCardStyle(targetId) {
+    const idx = TOOLS_CARD_STYLES.findIndex((x) => x.id === toolsCardStyle);
+    const next = targetId && TOOLS_CARD_STYLES.some((x) => x.id === targetId)
+      ? targetId
+      : TOOLS_CARD_STYLES[(idx + 1) % TOOLS_CARD_STYLES.length].id;
+    toolsCardStyle = next;
+    try { localStorage.setItem(TOOLS_STYLE_KEY, next); } catch { /* ignore */ }
+    const m = getToolsStyleMeta(next);
+    if (view === 'tools') {
+      paintToolsPage({ animate: 'enter' });
+    }
+    if (typeof toast === 'function') {
+      toast(`更多卡片风格：${m.name}（按 F4 切换）`);
+    }
+  }
+
+  /* 每个工具的精雕图标、低饱和雾光色、编号与右下角极细几何线稿水印 */
+  const TOOL_ART_META = {
+    videoexport: {
+      code: '01 · EXPORT',
+      rgb: '217, 119, 6',
+      featured: true,
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M10 9.5 15 12l-5 2.5z" fill="currentColor" stroke="none"/><path d="M7 5v2M17 5v2M7 17v2M17 17v2"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M18 34V22h12M90 22h12v12M102 86v12H90M30 98H18V86"/><rect x="30" y="34" width="60" height="40" rx="5"/><path d="M55 47 69 54 55 61Z"/><path d="M28 84h64M40 81v6M52 81v6M64 81v6M76 81v6"/></svg>',
+      viz: '<div class="tp-bviz tp-bviz--export" aria-hidden="true"><span class="tp-bviz__rec"><i></i>MP4</span><div class="tp-bviz__frame"><span></span></div><div class="tp-bviz__tl"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>',
+    },
+    sing: {
+      code: '02 · VOCAL',
+      rgb: '225, 29, 72',
+      featured: true,
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M22 60v0M32 46v28M42 32v56M52 40v40M62 22v76M72 38v44M82 30v60M92 48v24M102 56v8"/></svg>',
+      viz: '<div class="tp-bviz tp-bviz--sing" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+    },
+    spatial: {
+      code: '03 · 3D AUDIO',
+      rgb: '14, 165, 233',
+      featured: true,
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4"/><ellipse cx="12" cy="12" rx="3.4" ry="8.5"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="60" cy="60" r="42"/><ellipse cx="60" cy="60" rx="42" ry="16"/><ellipse cx="60" cy="60" rx="16" ry="42"/><circle cx="60" cy="60" r="5" fill="currentColor"/><circle cx="94" cy="48" r="3" fill="currentColor"/></svg>',
+      viz: '<div class="tp-bviz tp-bviz--spatial" aria-hidden="true"><span class="tp-bviz__orbit tp-bviz__orbit--a"></span><span class="tp-bviz__orbit tp-bviz__orbit--b"></span><span class="tp-bviz__core"></span><span class="tp-bviz__sat"></span></div>',
+    },
+    ringescape: {
+      code: '04 · ZEN RING',
+      rgb: '79, 70, 229',
+      featured: true,
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 1 1-6.5 3.1"/><path d="M12 7a5 5 0 1 0 4.6 3.1"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M60 16a44 44 0 1 1-33 15"/><path d="M60 30a30 30 0 1 0 26 15"/><path d="M60 44a16 16 0 1 1-14 8"/><circle cx="60" cy="60" r="3.5" fill="currentColor"/></svg>',
+      viz: '<div class="tp-bviz tp-bviz--ring" aria-hidden="true"><span class="tp-bviz__r1"></span><span class="tp-bviz__r2"></span><span class="tp-bviz__ball"></span></div>',
+    },
+    wallpaper: {
+      code: '05 · WALL',
+      rgb: '16, 185, 129',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 20h7M12 17v3M6 13.5l3.5-3.2 2.8 2.4 3.2-3.5L18 12.5"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15"><rect x="18" y="24" width="84" height="58" rx="7"/><path d="M18 68c18-16 32-12 46 0s24 10 38-6"/><circle cx="40" cy="44" r="6"/><path d="M44 94h32"/></svg>',
+    },
+    worldcup: {
+      code: '06 · ARENA',
+      rgb: '234, 88, 12',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v4a5 5 0 0 1-10 0v-4Z"/><path d="M7 6.5H4.5a2 2 0 0 0 2 3.2M17 6.5h2.5a2 2 0 0 1-2 3.2M12 13.5V18M8.5 19.5h7"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M20 30h22v24H20M20 68h22v24H20M42 42h24v38H42M66 61h34"/><circle cx="100" cy="61" r="4"/></svg>',
+    },
+    lab: {
+      code: '07 · DJ DECK',
+      rgb: '124, 58, 237',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="9.5" cy="12" r="5.5"/><circle cx="9.5" cy="12" r="1.4"/><path d="M18.5 6.5v11M16.5 10h4M16.5 15h4"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="52" cy="62" r="36"/><circle cx="52" cy="62" r="24"/><circle cx="52" cy="62" r="11"/><circle cx="52" cy="62" r="3" fill="currentColor"/><path d="M96 28v44l-14 14"/></svg>',
+    },
+    studio: {
+      code: '08 · STUDIO',
+      rgb: '2, 132, 199',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"/><path d="M12 12.5 20 8M12 12.5 4 8M12 12.5v8"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15"><polygon points="60,18 98,40 98,82 60,104 22,82 22,40"/><path d="M60 60 98 40M60 60 22 40M60 60v44"/></svg>',
+    },
+    migrate: {
+      code: '09 · SYNC',
+      rgb: '5, 150, 105',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h12l-3-3M19 15.5H7l3 3"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M22 46h64l-14-14M98 76H34l14 14"/><circle cx="24" cy="76" r="4"/><circle cx="96" cy="46" r="4"/></svg>',
+    },
+    _default: {
+      code: 'TOOL',
+      rgb: '71, 85, 105',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><circle cx="16.5" cy="16.5" r="3.5"/></svg>',
+      wm: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15"><rect x="26" y="26" width="28" height="28" rx="6"/><rect x="64" y="26" width="28" height="28" rx="6"/><rect x="26" y="64" width="28" height="28" rx="6"/><circle cx="78" cy="78" r="14"/></svg>',
+    },
+  };
+
   function renderToolMetaLegend() {
     const order = ['stage', 'desktop', 'mobile', 'audio', 'standalone'];
-    return `<div class="tp-legend" aria-label="图标分类说明">${
+    const stMeta = getToolsStyleMeta(toolsCardStyle);
+    return `<div class="tp-legend" aria-label="图标分类说明">
+      <div class="tp-legend__items">${
       order.map((k) => {
         const m = TP_TAG_META[k];
         return `<span class="tp-legend__item is-${k}" title="${toolsEsc(m.title)}">${m.svg}<span>${m.label}</span></span>`;
       }).join('')
-    }</div>`;
+    }</div>
+      <button class="tp-style-pill" type="button" data-tp-act="cycle-style" title="点击或按 F4 切换卡片视觉方案（精工水印 / 液态透光 / Bento 画报）">
+        <kbd>F4</kbd>
+        <span>${toolsEsc(stMeta.short)}</span>
+      </button>
+    </div>`;
   }
 
   function toolsPluginKindLabel(item) {
@@ -592,6 +705,17 @@
 
     const recentCovers = toolsRecentCovers(2);
 
+    /* 同步三种卡片风格（swiss / glass / bento）及液态模式下的随歌光晕封面 */
+    host.dataset.tpStyle = toolsCardStyle;
+    if (el.viewTools) {
+      el.viewTools.dataset.tpStyle = toolsCardStyle;
+      if (recentCovers[0]) {
+        el.viewTools.style.setProperty('--tp-aura-img', `url("${recentCovers[0].replace(/"/g, '\\"')}")`);
+      } else {
+        el.viewTools.style.removeProperty('--tp-aura-img');
+      }
+    }
+
     /* ---- 紧凑型形态小徽标（取代原本占据大半屏的 16:9.5 大缩略图） ---- */
     const renderStageMiniIcon = (it) => {
       const accent = /^#[0-9a-f]{3,8}$/i.test(String(it.accent || '')) ? it.accent : '#3d8bfa';
@@ -647,20 +771,33 @@
         </button>`;
     };
 
-    /* ---- 左栏：统一功能卡片（内置功能不再单独分板块，旁标分类 SVG） ---- */
+    /* ---- 左栏：统一功能卡片（精雕图标匣 + 右下角极细线稿水印 + Bento 迷你微画框） ---- */
     const renderBuiltinCard = (t) => {
       const meta = toolsItemMeta(t, false);
+      const art = TOOL_ART_META[t.id] || TOOL_ART_META._default;
       const devBadge = t.devOnly ? '<span class="tp-card__dev">Dev</span>' : '';
       const hotBadge = renderHotBadge(t.id);
+      const featCls = art.featured ? ' is-featured' : '';
       return `
-        <button class="tp-card" type="button" data-tool="${toolsEsc(t.id)}">
-          <span class="tp-card__head">
-            <span class="tp-card__name">${toolsEsc(t.name)}</span>${devBadge}
-            ${renderToolMetaTags(meta)}
-            ${hotBadge}
-            <span class="tp-card__go" aria-hidden="true">↗</span>
+        <button class="tp-card${featCls}" type="button" data-tool="${toolsEsc(t.id)}" style="--tp-rgb:${art.rgb}">
+          <span class="tp-card__wm" aria-hidden="true">${art.wm}</span>
+          <span class="tp-card__inner">
+            <span class="tp-card__copy">
+              <span class="tp-card__eyebrow">
+                <span class="tp-card__icon" aria-hidden="true">${art.icon}</span>
+                <span class="tp-card__code">${toolsEsc(art.code)}</span>
+                ${devBadge}
+                ${hotBadge}
+                <span class="tp-card__go" aria-hidden="true">↗</span>
+              </span>
+              <span class="tp-card__head">
+                <span class="tp-card__name">${toolsEsc(t.name)}</span>
+                ${renderToolMetaTags(meta)}
+              </span>
+              <span class="tp-card__desc">${toolsEsc(t.desc || '')}</span>
+            </span>
+            ${art.viz || ''}
           </span>
-          <span class="tp-card__desc">${toolsEsc(t.desc || '')}</span>
         </button>`;
     };
 
@@ -998,7 +1135,9 @@
       const tpAct = e.target.closest('[data-tp-act]');
       if (tpAct) {
         const a = tpAct.getAttribute('data-tp-act');
-        if (a === 'hot-check') {
+        if (a === 'cycle-style') {
+          cycleToolsCardStyle();
+        } else if (a === 'hot-check') {
           loadHotModules(true);
         } else if (a === 'hot-all') {
           runHotModuleUpdate('', true);
@@ -1089,6 +1228,14 @@
     });
     document.addEventListener('lizi:stage-edition', () => {
       if (view === 'tools') paintToolsPage();
+    });
+    /* 在「更多」页按 F4 实时循环切换三种卡片方案（精工水印 / 液态透光 / Bento 画报） */
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'F4' || view !== 'tools') return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+      e.preventDefault();
+      cycleToolsCardStyle();
     });
   }
 

@@ -7,7 +7,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "notes": "「更多」卡片温柔上方垂落入场动画与悬浮/按压交互微动效（含 8 秒自检自动回滚）",
+      "notes": "「更多」三种高级卡片风格（按 F4 切换：精工水印 / 液态随歌透光 / Bento 画报）+ 温柔垂落入场动画",
       "sources": [
         "public/index.html",
         "public/app.js",
