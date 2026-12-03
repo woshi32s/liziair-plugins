@@ -7,7 +7,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "notes": "主界面、液态栏、播放器逻辑与样式热补丁（含 8 秒启动自检与异常自动回滚）",
+      "notes": "「更多」卡片温柔上方垂落入场动画与悬浮/按压交互微动效（含 8 秒自检自动回滚）",
       "sources": [
         "public/index.html",
         "public/app.js",

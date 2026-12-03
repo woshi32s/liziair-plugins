@@ -41,8 +41,8 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.1",
-      "notes": "主界面、液态栏、播放器逻辑与样式热补丁（含 8 秒启动自检与异常自动回滚）",
+      "version": "1.2.2",
+      "notes": "「更多」卡片温柔上方垂落入场动画与悬浮/按压交互微动效（含 8 秒自检自动回滚）",
       "files": [
         {
           "target": "api.js",
@@ -53,14 +53,14 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "6e2f2f49d2c7b81ed13ac7eba7d3f211cd4b66e10f04665c5c7e13573333e549",
-          "bytes": 524498
+          "sha256": "bb3bf19949ab55507f4fb8c362866fc5764bd15fbebe693bd57ec7591ef4b73a",
+          "bytes": 529845
         },
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "a14c7e3c9bfebea36c9432952cf508271de78a194750403384be7726a3089e00",
-          "bytes": 1385285
+          "sha256": "1fb16db9cba04a64d14769cc36ba6f02cd1341f0a24f4d50d4a051e2d2da09f1",
+          "bytes": 1389603
         },
         {
           "target": "index.html",
@@ -990,5 +990,5 @@
       ]
     }
   ],
-  "revision": 3
+  "revision": 4
 }

@@ -499,11 +499,30 @@
     return out;
   }
 
+  let toolsEnterAnimUntil = 0;
+  let toolsDeferredPaintTimer = 0;
+
   /** 「更多」瑞士黑白排版双栏工作台（左 60% 已安装 · 右 40% 未安装货架）
       彻底去除彩色方框与手绘 SVG 图标：用黑白纸面层级 + 等宽编号 + 真实画面缩略图呈现。 */
-  function paintToolsPage() {
+  function paintToolsPage(opts) {
+    const animate = opts && opts.animate ? opts.animate : false;
     const host = $('tools-grid');
     if (!host) return;
+    /* 若入场垂落动画正在播，把静默后台刷新（如热更/插件清单回调）顺延到动画落地后，避免中途打断手感 */
+    if (!animate && toolsEnterAnimUntil && Date.now() < toolsEnterAnimUntil) {
+      if (!toolsDeferredPaintTimer) {
+        const wait = Math.max(40, toolsEnterAnimUntil - Date.now() + 30);
+        toolsDeferredPaintTimer = setTimeout(() => {
+          toolsDeferredPaintTimer = 0;
+          if (view === 'tools') paintToolsPage();
+        }, wait);
+      }
+      return;
+    }
+    if (toolsDeferredPaintTimer) {
+      clearTimeout(toolsDeferredPaintTimer);
+      toolsDeferredPaintTimer = 0;
+    }
     if (!toolsHot.loaded && !toolsHot.loading) {
       loadHotModules(false);
     }
@@ -890,19 +909,80 @@
       </div>
       ${stageBarHtml}`;
 
+    /* 温柔的上方垂落入场动画：仅在进入「更多」页或切换分类时触发，落地后自动清理类名释放悬浮交互 */
+    if (animate === 'enter' || animate === 'filter') {
+      const isEnter = animate === 'enter';
+      const animClass = isEnter ? 'is-tp-anim-enter' : 'is-tp-anim-filter';
+      const applyDrop = (nodes, baseDelay, step, maxIdx) => {
+        let lastDelay = baseDelay;
+        nodes.forEach((node, idx) => {
+          const d = baseDelay + Math.min(idx, maxIdx) * step;
+          lastDelay = Math.max(lastDelay, d);
+          node.style.setProperty('--tp-delay', `${d}ms`);
+          node.classList.add(animClass);
+          node.addEventListener('animationend', () => {
+            node.classList.remove(animClass);
+            node.style.removeProperty('--tp-delay');
+          }, { once: true });
+        });
+        return lastDelay;
+      };
+
+      let maxDelay = 0;
+      if (isEnter) {
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-legend, .tp-col-head'), 0, 28, 3));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-hero'), 36, 52, 4));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-card, .tp-ext-owned'), 112, 38, 12));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-discover'), 72, 0, 1));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-shelf-card, .tp-shelf-empty'), 128, 44, 8));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-stage-bar'), 200, 0, 1));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-stage-card'), 235, 40, 6));
+      } else {
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-hero'), 12, 36, 4));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-card, .tp-ext-owned'), 28, 28, 12));
+        maxDelay = Math.max(maxDelay, applyDrop(host.querySelectorAll('.tp-shelf-card, .tp-shelf-empty'), 24, 30, 8));
+      }
+      const totalMs = maxDelay + (isEnter ? 600 : 420);
+      toolsEnterAnimUntil = Date.now() + Math.min(totalMs, 980);
+      setTimeout(() => {
+        host.querySelectorAll('.' + animClass).forEach((el) => {
+          el.classList.remove(animClass);
+          el.style.removeProperty('--tp-delay');
+        });
+      }, totalMs + 120);
+    }
+
     if (toolsGridBound) return;
     toolsGridBound = true;
+
+    /* 桌面端细腻光标珍珠光泽跟随（纯事件委托，零额外监听开销） */
+    if (!window.matchMedia || !window.matchMedia('(pointer: coarse)').matches) {
+      let lastSheenCard = null;
+      host.addEventListener('pointermove', (e) => {
+        const card = e.target && e.target.closest
+          ? e.target.closest('.tp-hero, .tp-card, .tp-ext-owned, .tp-shelf-card, .tp-stage-card')
+          : null;
+        if (!card) { lastSheenCard = null; return; }
+        lastSheenCard = card;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        card.style.setProperty('--tp-mx', `${Math.round(e.clientX - rect.left)}px`);
+        card.style.setProperty('--tp-my', `${Math.round(e.clientY - rect.top)}px`);
+      }, { passive: true });
+      host.addEventListener('pointerleave', () => { lastSheenCard = null; }, { passive: true });
+    }
+
     host.addEventListener('click', async (e) => {
       const oTab = e.target.closest('[data-tp-otab]');
       if (oTab) {
         toolsOwnedFilter = oTab.getAttribute('data-tp-otab') || 'all';
-        paintToolsPage();
+        paintToolsPage({ animate: 'filter' });
         return;
       }
       const dTab = e.target.closest('[data-tp-dtab]');
       if (dTab) {
         toolsDiscoverFilter = dTab.getAttribute('data-tp-dtab') || 'all';
-        paintToolsPage();
+        paintToolsPage({ animate: 'filter' });
         return;
       }
       const hotAct = e.target.closest('[data-hot-act]');
@@ -981,6 +1061,10 @@
       }
       const b = e.target.closest('[data-tool]');
       if (!b) return;
+      b.classList.remove('is-tp-tapped');
+      void b.offsetWidth;
+      b.classList.add('is-tp-tapped');
+      setTimeout(() => b.classList.remove('is-tp-tapped'), 320);
       const t = visibleToolbox().find((v) => v.id === b.dataset.tool);
       if (t) t.act();
     });
@@ -1066,9 +1150,9 @@
     if (next === 'hall') Hall.mount();
     /* 离开大厅：吸底卡的 scroll 监听要立刻摘掉（见 Hall.leave） */
     else Hall.leave();
-    /* 工具箱整页：每次进来重画并静默同步一次扩展目录（左已装 / 右未装实时分栏） */
+    /* 工具箱整页：每次进来重画并触发温柔上方垂落入场动画，同时静默同步一次扩展目录 */
     if (next === 'tools') {
-      paintToolsPage();
+      paintToolsPage({ animate: 'enter' });
       if (window.LIZI_PLUGINS && typeof window.LIZI_PLUGINS.loadRegistry === 'function') {
         window.LIZI_PLUGINS.loadRegistry();
       }
