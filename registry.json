@@ -41,8 +41,8 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.3",
-      "notes": "「更多」三种高级卡片风格（按 F4 切换：精工水印 / 液态随歌透光 / Bento 画报）+ 温柔垂落入场动画",
+      "version": "1.2.4",
+      "notes": "「更多」重做为纯暗色调高质感 3 套方案（按 F4 切换：黑曜精工 / 暗夜晶透 / 暗黑 Bento）",
       "files": [
         {
           "target": "api.js",
@@ -53,14 +53,14 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "f1bd63790b63117103aa7ad8ad2b4f3de734429c3ac2cfe7b171b11aba0a6e9e",
-          "bytes": 546126
+          "sha256": "8265200487b356d1d94d26191a27d18340ee3bcae48a1c17a676fedfd63ed7ed",
+          "bytes": 548007
         },
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "34a83f8be7e1accc6b900faf09530a70e63721e664145e71c5ad0364c5aa2967",
-          "bytes": 1399944
+          "sha256": "ecb8a1ed379d8e9fe3a8b955ba99669df593eb0bc1ad0cdc7548e274627648ee",
+          "bytes": 1400035
         },
         {
           "target": "index.html",
@@ -990,5 +990,5 @@
       ]
     }
   ],
-  "revision": 5
+  "revision": 6
 }

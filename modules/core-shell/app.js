@@ -460,16 +460,18 @@
 
   const TOOLS_STYLE_KEY = 'lizi.tools.cardStyle';
   const TOOLS_CARD_STYLES = [
-    { id: 'swiss', short: '精工水印', name: '方案 A · 瑞士精工水印' },
-    { id: 'glass', short: '液态透光', name: '方案 B · 液态随歌透光' },
-    { id: 'bento', short: 'Bento 画报', name: '方案 C · Bento 错落画报' },
+    { id: 'obsidian', short: '黑曜精工', name: '方案 A · 黑曜石精工' },
+    { id: 'liquid', short: '暗夜晶透', name: '方案 B · 暗夜液态玻璃' },
+    { id: 'bento', short: '暗黑 Bento', name: '方案 C · 暗黑 Bento 画报' },
   ];
   let toolsCardStyle = (() => {
     try {
       const s = localStorage.getItem(TOOLS_STYLE_KEY);
+      if (s === 'swiss') return 'obsidian';
+      if (s === 'glass') return 'liquid';
       if (TOOLS_CARD_STYLES.some((x) => x.id === s)) return s;
     } catch { /* ignore */ }
-    return 'swiss';
+    return 'obsidian';
   })();
 
   function getToolsStyleMeta(id) {
