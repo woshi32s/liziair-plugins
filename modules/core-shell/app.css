@@ -7038,12 +7038,24 @@ body.is-hero-flying .view--now .now__transport { opacity: 0; }
   opacity: 0;
   background: radial-gradient(
     260px circle at var(--tp-mx, 50%) var(--tp-my, 50%),
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.025) 42%,
+    rgba(23, 27, 38, 0.05) 0%,
+    rgba(23, 27, 38, 0.015) 42%,
     transparent 70%
   );
   transition: opacity 280ms ease;
   z-index: 0;
+}
+.view--tools.has-tools-bg .tp-hero::before,
+.view--tools.has-tools-bg .tp-card::before,
+.view--tools.has-tools-bg .tp-ext-owned::before,
+.view--tools.has-tools-bg .tp-shelf-card::before,
+.view--tools.has-tools-bg .tp-stage-card::before {
+  background: radial-gradient(
+    260px circle at var(--tp-mx, 50%) var(--tp-my, 50%),
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 42%,
+    transparent 70%
+  );
 }
 .tp-hero > *,
 .tp-card > *,
@@ -7062,11 +7074,15 @@ body.is-hero-flying .view--now .now__transport { opacity: 0; }
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(23, 27, 38, 0.14) 0%, transparent 72%);
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.35);
   z-index: 0;
+}
+.view--tools.has-tools-bg .tp-hero::after,
+.view--tools.has-tools-bg .tp-card::after {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 72%);
 }
 .tp-hero.is-tp-tapped::after,
 .tp-card.is-tp-tapped::after {
@@ -7080,6 +7096,16 @@ body.is-hero-flying .view--now .now__transport { opacity: 0; }
   .tp-shelf-card:hover,
   .tp-stage-card:hover {
     transform: translate3d(0, -3px, 0);
+    border-color: rgba(23, 27, 38, 0.34);
+    box-shadow:
+      0 14px 30px -12px rgba(15, 23, 42, 0.14),
+      0 3px 8px -2px rgba(15, 23, 42, 0.05);
+  }
+  .view--tools.has-tools-bg .tp-hero:hover,
+  .view--tools.has-tools-bg .tp-card:hover,
+  .view--tools.has-tools-bg .tp-ext-owned:hover,
+  .view--tools.has-tools-bg .tp-shelf-card:hover,
+  .view--tools.has-tools-bg .tp-stage-card:hover {
     border-color: rgba(255, 255, 255, 0.28);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.18),

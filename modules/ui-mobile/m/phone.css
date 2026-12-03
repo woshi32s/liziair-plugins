@@ -1080,6 +1080,8 @@ body.is-rotating .hall-plat__blur {
   body.is-immersive-home.is-stage.is-imm-mode-bottom-trio .imm-pop--play {
     width: calc(100vw - 18px);
     max-height: min(66vh, 540px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 15px 16px 12px;
     gap: 10px;
   }
@@ -1952,6 +1954,8 @@ body.phone-stage #view-stage .stagebar.is-idle .sbar-right { pointer-events: non
   body.is-immersive-home.is-stage.is-imm-mode-bottom-trio .imm-pop--play {
     width: min(468px, calc((100vw - 36px) / 1.35));
     max-height: calc((100vh - 116px) / 1.35);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   body.is-immersive-home.is-stage.is-imm-mode-bottom-trio .imm-pop--stage {
     width: min(760px, calc((100vw - 36px) / 1.35));

@@ -209,6 +209,19 @@
       ]
     },
     {
+      "id": "ui-forms-gallery",
+      "name": "形态长廊",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "全屏形态长廊浏览与预览页（去编号、常显操作键）",
+      "sources": [
+        "public/forms-labs/index.html",
+        "public/forms-labs/css/site.css",
+        "public/forms-labs/js/app.js"
+      ]
+    },
+    {
       "id": "ui-hall-bgfx",
       "name": "大厅背景与白噪音",
       "scope": "ui",

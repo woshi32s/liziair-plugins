@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1">
+<title>LIZI Air · 形态长廊</title>
+<meta name="theme-color" content="#f1f3f9">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css?v=4">
+</head>
+<body>
+
+<div class="fg-app">
+  <header class="fg-bar">
+    <div class="fg-bar__inner">
+      <div class="fg-bar__l">
+        <h1 class="fg-title">形态长廊</h1>
+        <span class="fg-count" id="fg-count">0</span>
+        <nav class="fg-tabs" id="fg-tabs" role="tablist" aria-label="形态筛选">
+          <button type="button" class="fg-tab is-on" role="tab" aria-selected="true" data-tab="all">全部</button>
+          <button type="button" class="fg-tab" role="tab" aria-selected="false" data-tab="rec">推荐</button>
+          <button type="button" class="fg-tab" role="tab" aria-selected="false" data-tab="fav">收藏</button>
+          <button type="button" class="fg-tab" role="tab" aria-selected="false" data-tab="used">最近</button>
+        </nav>
+      </div>
+
+      <div class="fg-bar__r">
+        <div class="fg-search">
+          <input id="fg-q" class="fg-search__inp" type="search" placeholder="搜索形态" autocomplete="off" aria-label="搜索形态">
+          <button id="fg-q-clear" class="fg-search__clear" type="button" aria-label="清空搜索" hidden>×</button>
+        </div>
+
+        <div class="fg-seg" id="fg-sort" role="group" aria-label="排序方式">
+          <button type="button" class="is-on" data-sort="default">默认</button>
+          <button type="button" data-sort="uses">常用</button>
+          <button type="button" data-sort="alpha">A–Z</button>
+        </div>
+
+        <div class="fg-seg fg-seg--cols" id="fg-cols" role="group" aria-label="预览密度">
+          <button type="button" data-cols="3" title="大图预览">大</button>
+          <button type="button" class="is-on" data-cols="4" title="标准网格">中</button>
+          <button type="button" data-cols="6" title="紧凑总览">小</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="fg-main">
+    <div class="fg-grid" id="fg-grid" data-cols="4"></div>
+    <div class="fg-empty" id="fg-empty" hidden>
+      <p id="fg-empty-text">没有找到匹配的形态</p>
+      <button type="button" class="fg-btn" id="fg-empty-reset">显示全部</button>
+    </div>
+    <div class="fg-sentinel" id="fg-sentinel" aria-hidden="true"></div>
+  </main>
+</div>
+
+<!-- 实时剧场预览灯箱 -->
+<div class="fg-modal" id="fg-modal" role="dialog" aria-modal="true" aria-labelledby="fg-m-name" hidden>
+  <div class="fg-modal__card">
+    <div class="fg-modal__stage">
+      <iframe class="fg-modal__frame" id="fg-m-frame" title="形态实时预览" src="about:blank" allow="autoplay"></iframe>
+      <div class="fg-modal__loading" id="fg-m-loading">载入实时预览…</div>
+      <div class="fg-modal__err" id="fg-m-err" hidden>预览加载失败</div>
+      <button type="button" class="fg-modal__nav fg-modal__nav--prev" id="fg-m-prev" aria-label="上一个形态">‹</button>
+      <button type="button" class="fg-modal__nav fg-modal__nav--next" id="fg-m-next" aria-label="下一个形态">›</button>
+      <button type="button" class="fg-modal__close" id="fg-m-close" aria-label="关闭预览">×</button>
+    </div>
+    <footer class="fg-modal__foot">
+      <div class="fg-modal__info">
+        <div class="fg-modal__head">
+          <strong class="fg-modal__name" id="fg-m-name">形态名</strong>
+          <span class="fg-modal__id" id="fg-m-id" hidden></span>
+        </div>
+        <p class="fg-modal__desc" id="fg-m-desc"></p>
+      </div>
+      <div class="fg-modal__acts">
+        <button type="button" class="fg-btn" id="fg-m-fav" aria-pressed="false">收藏</button>
+        <button type="button" class="fg-btn fg-btn--primary" id="fg-m-apply">使用此形态</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="js/data.js?v=2"></script>
+<script type="module" src="js/app.js?v=4"></script>
+</body>
+</html>

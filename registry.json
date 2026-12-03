@@ -41,7 +41,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.7",
+      "version": "1.2.0",
       "notes": "「更多」恢复原版干净暗色卡片外观，仅保留温柔上方垂落入场与轻柔悬浮/点击动效",
       "files": [
         {
@@ -53,8 +53,8 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "532cff70da5e2c01399012239b6df9454578e784eb5d94a003316608487e3990",
-          "bytes": 529927
+          "sha256": "a27babb40bae066808c2c7eacc4672ffb0a4d4c7368ef113823ea6e0658ee971",
+          "bytes": 530909
         },
         {
           "target": "app.js",
@@ -483,7 +483,7 @@
       "scope": "ui",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.1",
+      "version": "1.2.0",
       "notes": "底栏抽屉、播放布局、定时关闭、唤醒音量与播放队列",
       "files": [
         {
@@ -637,7 +637,7 @@
       "scope": "ui",
       "platform": "android",
       "minAppVersion": "1.2.0",
-      "version": "1.2.1",
+      "version": "1.2.0",
       "notes": "Android 手机端主页面、胶囊抽屉比例与触屏适配样式",
       "files": [
         {
@@ -667,14 +667,43 @@
         {
           "target": "m/phone.css",
           "path": "modules/ui-mobile/m/phone.css",
-          "sha256": "f254741ba0595881e1787a6461c75184c50f1dce28cd162f67d5ab4c03273819",
-          "bytes": 79470
+          "sha256": "13fe59a07ef8b5be7c88036b00eacc0e6de5146a80dcd7cc6d92b575e8f05add",
+          "bytes": 79582
         },
         {
           "target": "m/phone.js",
           "path": "modules/ui-mobile/m/phone.js",
           "sha256": "2e065909760c05672bb1e45d97a9f5262af3650880a0fe8398d8b71b7f12fa30",
           "bytes": 47114
+        }
+      ]
+    },
+    {
+      "id": "ui-forms-gallery",
+      "name": "形态长廊",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "全屏形态长廊浏览与预览页（去编号、常显操作键）",
+      "files": [
+        {
+          "target": "forms-labs/css/site.css",
+          "path": "modules/ui-forms-gallery/forms-labs/css/site.css",
+          "sha256": "227ef32039cd262aa270c35e4280e3c159227e4272dd100bdc4ba0a10ca1b700",
+          "bytes": 12654
+        },
+        {
+          "target": "forms-labs/index.html",
+          "path": "modules/ui-forms-gallery/forms-labs/index.html",
+          "sha256": "c6e8d8e2093667ad9edd5733c914fda39f47f7e4efd26f80836c409f7ab99e7e",
+          "bytes": 4188
+        },
+        {
+          "target": "forms-labs/js/app.js",
+          "path": "modules/ui-forms-gallery/forms-labs/js/app.js",
+          "sha256": "945e5fbd11fe72fa34edf17e525d29b34b065992eed6eaadf43dc55db5899c5f",
+          "bytes": 19375
         }
       ]
     },
@@ -990,5 +1019,5 @@
       ]
     }
   ],
-  "revision": 9
+  "revision": 10
 }
