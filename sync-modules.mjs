@@ -157,7 +157,9 @@ for (const def of manifest.modules) {
   }
 
   let version = (prev && prev.version) || manifest.appVersion || '1.2.0';
-  if (forceBumpIds.has(def.id) || (prev && contentChanged)) {
+  if (args.includes('--reset-baseline')) {
+    version = manifest.appVersion || '1.2.0';
+  } else if (forceBumpIds.has(def.id) || (prev && contentChanged)) {
     version = bumpPatch(version);
     changedCount++;
   }
