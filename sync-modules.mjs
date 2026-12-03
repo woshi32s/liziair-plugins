@@ -174,8 +174,23 @@ for (const def of manifest.modules) {
   });
 }
 
+registry.revision = (Number(registry.revision) || 0) + 1;
 registry.updatedAt = new Date().toISOString().slice(0, 10);
 registry.modules = nextModules;
 fs.writeFileSync(REGISTRY_FILE, JSON.stringify(registry, null, 2) + '\n', 'utf8');
 
-console.log(`[sync] 完成：${nextModules.length} 个热更模块，共 ${totalFiles} 个文件，版本号递增 ${changedCount} 项`);
+console.log(`[sync] 完成：revision=${registry.revision}，${nextModules.length} 个热更模块，共 ${totalFiles} 个文件，版本号递增 ${changedCount} 项`);
+
+if (args.includes('--purge')) {
+  const https = await import('node:https');
+  const purgeUrl = 'https://purge.jsdelivr.net/gh/woshi32s/liziair-plugins@main/registry.json';
+  await new Promise((resolve) => {
+    const req = https.get(purgeUrl, { timeout: 6000 }, (res) => {
+      res.resume();
+      console.log(`[purge] jsDelivr registry.json -> HTTP ${res.statusCode}`);
+      resolve();
+    });
+    req.on('timeout', () => { req.destroy(); console.log('[purge] jsDelivr timeout'); resolve(); });
+    req.on('error', (e) => { console.log('[purge] jsDelivr err:', e.message); resolve(); });
+  });
+}

@@ -41,7 +41,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "notes": "主界面、液态栏、播放器逻辑与样式热补丁（含 8 秒启动自检与异常自动回滚）",
       "files": [
         {
@@ -53,20 +53,20 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "ec0277e6f3f8a3289116216e4c70f202af871be8938a33faafdafacd55d928fa",
-          "bytes": 523941
+          "sha256": "6e2f2f49d2c7b81ed13ac7eba7d3f211cd4b66e10f04665c5c7e13573333e549",
+          "bytes": 524498
         },
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "5c404a98768412c2893ce9f4eda25fa01a332eb2ad8cf785e1eee4f471e9c859",
-          "bytes": 1384085
+          "sha256": "e5d7b66c00f71c6c0b99fa53dbe4d4aa66eb85570d953973e49bd888e7a5badc",
+          "bytes": 1385770
         },
         {
           "target": "index.html",
           "path": "modules/core-shell/index.html",
-          "sha256": "6736398fc7080fa882aaec5a5eef171a22f8e54f504cb548ebb3c209346bbcef",
-          "bytes": 206406
+          "sha256": "60180b2a166e0640b52758b113ec95082baa619ec37ff23843ba2b6f0714886f",
+          "bytes": 206794
         },
         {
           "target": "player.js",
@@ -942,5 +942,6 @@
         }
       ]
     }
-  ]
+  ],
+  "revision": 1
 }

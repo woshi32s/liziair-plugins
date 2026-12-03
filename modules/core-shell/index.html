@@ -1814,6 +1814,11 @@
         <span id="sethot-reload-text">热更新已应用，刷新界面后生效</span>
         <button class="setpage__act setpage__act--primary" id="btn-sethot-reload" type="button">立即刷新生效</button>
       </div>
+      <div class="sethot__mirror">
+        <input class="sethot__input" id="sethot-cn-mirror" type="url" autocomplete="off" spellcheck="false"
+               placeholder="可选：国内直连镜像地址（支持直接粘贴 GitCode / Gitee 仓库地址或 CDN 前缀）">
+        <button class="setpage__act" id="btn-sethot-save-mirror" type="button">保存镜像</button>
+      </div>
       <div class="sethot__tabs" id="sethot-tabs" role="tablist" aria-label="热更新分区">
         <button class="sethot__tab is-on" type="button" role="tab" aria-selected="true" data-hot-scope="all">全部</button>
         <button class="sethot__tab" type="button" role="tab" aria-selected="false" data-hot-scope="core">核心界面</button>

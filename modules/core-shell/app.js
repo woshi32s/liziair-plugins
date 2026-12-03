@@ -27727,6 +27727,8 @@
     const reloadBtn = document.getElementById('btn-sethot-reload');
     const tabsEl = document.getElementById('sethot-tabs');
     const listEl = document.getElementById('sethot-list');
+    const cnMirrorInput = document.getElementById('sethot-cn-mirror');
+    const saveMirrorBtn = document.getElementById('btn-sethot-save-mirror');
 
     const SCOPE_LABELS = {
       core: '核心界面',
@@ -27941,6 +27943,44 @@
       }
     }
 
+    async function loadMirrorCfg() {
+      if (!cnMirrorInput) return;
+      try {
+        const res = await fetch('/api/plugins/config', { cache: 'no-store' });
+        const d = await res.json();
+        if (d && d.config && typeof d.config.cnMirrorBase === 'string') {
+          cnMirrorInput.value = d.config.cnMirrorBase;
+        }
+      } catch { /* ignore */ }
+    }
+
+    if (saveMirrorBtn && cnMirrorInput) {
+      saveMirrorBtn.addEventListener('click', async () => {
+        const val = cnMirrorInput.value.trim();
+        saveMirrorBtn.disabled = true;
+        saveMirrorBtn.textContent = '保存中…';
+        try {
+          const res = await fetch('/api/plugins/config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cnMirrorBase: val }),
+          });
+          const d = await res.json();
+          if (!res.ok || d.code !== 200) throw new Error((d && d.error) || '保存失败');
+          if (d.config && typeof d.config.cnMirrorBase === 'string') {
+            cnMirrorInput.value = d.config.cnMirrorBase;
+          }
+          toast(val ? '国内直连镜像已保存，正在重新测速…' : '已清除自定义国内镜像，恢复默认多线竞速');
+          await refreshList(true);
+        } catch (e) {
+          toast(`保存失败：${e.message || e}`);
+        } finally {
+          saveMirrorBtn.disabled = false;
+          saveMirrorBtn.textContent = '保存镜像';
+        }
+      });
+    }
+
     if (checkBtn) checkBtn.addEventListener('click', () => refreshList(true));
     if (updAllBtn) updAllBtn.addEventListener('click', () => runUpdate('__all__'));
     if (revAllBtn) revAllBtn.addEventListener('click', () => runRevert('__all__'));
@@ -27969,6 +28009,7 @@
     const settingsBtn = document.getElementById('btn-settings');
     if (settingsBtn) {
       settingsBtn.addEventListener('click', () => {
+        loadMirrorCfg();
         if (!st.loaded && !st.loading) refreshList(false);
       });
     }
