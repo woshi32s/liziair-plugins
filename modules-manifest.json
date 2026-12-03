@@ -7,7 +7,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "notes": "「更多」恢复原版干净暗色卡片外观，仅保留温柔上方垂落入场与轻柔悬浮/点击动效",
+      "notes": "修复安卓新版本更新推送 403 限流/超时失效（7 线国内镜像并发竞速）；修复底部胶囊进设置自动加载热更新清单",
       "sources": [
         "public/index.html",
         "public/app.js",

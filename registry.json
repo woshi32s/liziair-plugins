@@ -41,8 +41,8 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.0",
-      "notes": "「更多」恢复原版干净暗色卡片外观，仅保留温柔上方垂落入场与轻柔悬浮/点击动效",
+      "version": "1.2.1",
+      "notes": "修复安卓新版本更新推送 403 限流/超时失效（7 线国内镜像并发竞速）；修复底部胶囊进设置自动加载热更新清单",
       "files": [
         {
           "target": "api.js",
@@ -59,8 +59,8 @@
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "55394f14bc12c0e9f2e4af6c72d94ec1940eb03ae200f1b13e2adb9c9a2e5767",
-          "bytes": 1389614
+          "sha256": "7bbf62f2059b8606e9449fcdcca538cbf6881e45923c76ac91b7a71fb2c69c44",
+          "bytes": 1392428
         },
         {
           "target": "index.html",
@@ -1019,5 +1019,5 @@
       ]
     }
   ],
-  "revision": 10
+  "revision": 11
 }
