@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T09:12:59.284Z",
+  "updatedAt": "2026-12-03",
   "items": [
     {
       "id": "lyric-card",
@@ -32,6 +32,915 @@
       "accent": "#2563eb",
       "packageUrl": "stages/prism-horizon/index.html",
       "sha256": "7084297061cb2aadf1ffcb0abeeb4fbd543bbd0127e9bc9cad4757991bbb2ceb"
+    }
+  ],
+  "modules": [
+    {
+      "id": "core-shell",
+      "name": "核心界面热补丁",
+      "scope": "core",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "主界面、液态栏、播放器逻辑与样式热补丁（含 8 秒启动自检与异常自动回滚）",
+      "files": [
+        {
+          "target": "api.js",
+          "path": "modules/core-shell/api.js",
+          "sha256": "e37ffd08e2e9ded9e1244ae1ae83109105ae326447db509e53f6ff12730602d8",
+          "bytes": 21946
+        },
+        {
+          "target": "app.css",
+          "path": "modules/core-shell/app.css",
+          "sha256": "ec0277e6f3f8a3289116216e4c70f202af871be8938a33faafdafacd55d928fa",
+          "bytes": 523941
+        },
+        {
+          "target": "app.js",
+          "path": "modules/core-shell/app.js",
+          "sha256": "5c404a98768412c2893ce9f4eda25fa01a332eb2ad8cf785e1eee4f471e9c859",
+          "bytes": 1384085
+        },
+        {
+          "target": "index.html",
+          "path": "modules/core-shell/index.html",
+          "sha256": "6736398fc7080fa882aaec5a5eef171a22f8e54f504cb548ebb3c209346bbcef",
+          "bytes": 206406
+        },
+        {
+          "target": "player.js",
+          "path": "modules/core-shell/player.js",
+          "sha256": "d3fe471fe315592379354b62c6bf668d3eae350ab85d3ff42b992a0956821b13",
+          "bytes": 71323
+        },
+        {
+          "target": "tokens.css",
+          "path": "modules/core-shell/tokens.css",
+          "sha256": "f009117d99a3fe6d0fd9347a386ed910e1c0a2e0bdfc747863e1940462e62aca",
+          "bytes": 4538
+        }
+      ]
+    },
+    {
+      "id": "stage-715-handwriting",
+      "name": "715 · 手写视觉形态",
+      "scope": "stages",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "真实笔顺与书法字体融合渲染形态",
+      "files": [
+        {
+          "target": "stages/715-handwriting.html",
+          "path": "modules/stage-715-handwriting/stages/715-handwriting.html",
+          "sha256": "a9cf883ec61624646f1b8928de88471e2554a68e66df68065d2b399dd9fd5b91",
+          "bytes": 84354
+        }
+      ]
+    },
+    {
+      "id": "videoexport",
+      "name": "视频导出",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "支持后台渲染、实时进度与防卡死导出界面",
+      "files": [
+        {
+          "target": "tools/video-export/render.html",
+          "path": "modules/videoexport/tools/video-export/render.html",
+          "sha256": "be1ef5c91d6a1271a13ab168b3c650077364665b074cbbea18f99d79239b2477",
+          "bytes": 2534
+        },
+        {
+          "target": "tools/video-export/render.js",
+          "path": "modules/videoexport/tools/video-export/render.js",
+          "sha256": "0abb9ba0c639be4d5cde7206ea84fecb5632e887ac9f3c09308cb9188267d0c8",
+          "bytes": 18121
+        },
+        {
+          "target": "tools/video-export/video-export.css",
+          "path": "modules/videoexport/tools/video-export/video-export.css",
+          "sha256": "d79743333862b8e3ee812141d405366bf14d2a6bb4c0132ff72611de8deae591",
+          "bytes": 43675
+        },
+        {
+          "target": "tools/video-export/video-export.js",
+          "path": "modules/videoexport/tools/video-export/video-export.js",
+          "sha256": "81cbcc59846d291fd5646e1c7b3207e96d98b2c673bc9cbabe930dd14c9222e8",
+          "bytes": 130569
+        }
+      ]
+    },
+    {
+      "id": "sing",
+      "name": "人声跟唱 / 去人声",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "极速单次 44.1kHz 解码与空闲自动预分离下一首",
+      "files": [
+        {
+          "target": "tools/sing/sing-worklet.js",
+          "path": "modules/sing/tools/sing/sing-worklet.js",
+          "sha256": "286123c4dcd40b41e883a95b440175dc9285832c61590c0c15efd88c0ac3b7b5",
+          "bytes": 10376
+        },
+        {
+          "target": "tools/sing/sing.css",
+          "path": "modules/sing/tools/sing/sing.css",
+          "sha256": "eba832c60cb8cabeb551cae441b06825bbf3f60ba18a130b3689be2d4e31bf37",
+          "bytes": 9321
+        },
+        {
+          "target": "tools/sing/sing.js",
+          "path": "modules/sing/tools/sing/sing.js",
+          "sha256": "e13da804b3b60e0e57699aac8ad5ee6b0f90274adc46af305d8cc3d48d04c1f7",
+          "bytes": 52719
+        }
+      ]
+    },
+    {
+      "id": "ringescape",
+      "name": "破环解压",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "支持丝滑滑杆拖动旋转与直接角度操控",
+      "files": [
+        {
+          "target": "tools/ring-escape/ring-escape.css",
+          "path": "modules/ringescape/tools/ring-escape/ring-escape.css",
+          "sha256": "6abd1fe6301d696dfceb522a09c2761a8161333fccd8e82fe30b56366d316065",
+          "bytes": 14902
+        },
+        {
+          "target": "tools/ring-escape/ring-escape.js",
+          "path": "modules/ringescape/tools/ring-escape/ring-escape.js",
+          "sha256": "6d6973bfe7c71427c3f612400f073d8a4de2ed88005af55e70dea40a2e7526ff",
+          "bytes": 71529
+        }
+      ]
+    },
+    {
+      "id": "spatial",
+      "name": "空间音频",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "3D 空间声场定位与交互面板",
+      "files": [
+        {
+          "target": "tools/spatial/kitten-100k.glb",
+          "path": "modules/spatial/tools/spatial/kitten-100k.glb",
+          "sha256": "54e56261dffd413f2f53a08e85e35bd9949f22d776fa91cb1278714d271bf1e3",
+          "bytes": 2734224
+        },
+        {
+          "target": "tools/spatial/kitten3d.js",
+          "path": "modules/spatial/tools/spatial/kitten3d.js",
+          "sha256": "4e8084fa523f4769e0326a04581b6fe16290014e60fb4be648fd4544683addee",
+          "bytes": 11877
+        },
+        {
+          "target": "tools/spatial/spatial.css",
+          "path": "modules/spatial/tools/spatial/spatial.css",
+          "sha256": "24d357f21b914fbee5fdc879317f6eb6f5ad46a8b37c56e3fb094e7222d28549",
+          "bytes": 30304
+        },
+        {
+          "target": "tools/spatial/spatial.js",
+          "path": "modules/spatial/tools/spatial/spatial.js",
+          "sha256": "591a64f65d55268986264f4b5a929fbe7b8f62ba0306370480324d080cf09cae",
+          "bytes": 123515
+        }
+      ]
+    },
+    {
+      "id": "wallpaper",
+      "name": "动态壁纸",
+      "scope": "tools",
+      "platform": "desktop",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "桌面动态壁纸管理与预览页",
+      "files": [
+        {
+          "target": "tools/wallpaper/wallpaper.css",
+          "path": "modules/wallpaper/tools/wallpaper/wallpaper.css",
+          "sha256": "db6e47467bbbd8838c48e524dc66f63c0073721907b2e4ab55f2b41cbc6fac74",
+          "bytes": 15257
+        },
+        {
+          "target": "tools/wallpaper/wallpaper.js",
+          "path": "modules/wallpaper/tools/wallpaper/wallpaper.js",
+          "sha256": "5d650cf3fe40b2bb7f3ef76525b0446ec5d2094f788d68761c7ddbb36035efd6",
+          "bytes": 39403
+        },
+        {
+          "target": "wallpaper.html",
+          "path": "modules/wallpaper/wallpaper.html",
+          "sha256": "47a8aa5225e4df94c1904e1ecee069c8f7733791291c00533caa2601ba718221",
+          "bytes": 4821
+        }
+      ]
+    },
+    {
+      "id": "worldcup",
+      "name": "歌单锦标赛",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "歌曲两两对决淘汰赛",
+      "files": [
+        {
+          "target": "tools/worldcup/bracket-preview.html",
+          "path": "modules/worldcup/tools/worldcup/bracket-preview.html",
+          "sha256": "ee3c2f9022d1ebdf7fa3e9df8ae5393ddab66aae6bcca85e712b21c136a535ec",
+          "bytes": 10966
+        },
+        {
+          "target": "tools/worldcup/worldcup.css",
+          "path": "modules/worldcup/tools/worldcup/worldcup.css",
+          "sha256": "bea8058668b490cef02a3f97162f601af77cdba76be2679d976f9ff9078adde4",
+          "bytes": 44275
+        },
+        {
+          "target": "tools/worldcup/worldcup.js",
+          "path": "modules/worldcup/tools/worldcup/worldcup.js",
+          "sha256": "68c7a6480daa566c2884916b9b26cf1419f8c6e6a883f92c8912290ba0c667a0",
+          "bytes": 125722
+        }
+      ]
+    },
+    {
+      "id": "plugins",
+      "name": "扩展中心",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "插件仓库浏览、安装与本地导入界面",
+      "files": [
+        {
+          "target": "tools/plugin-center/plugin-center.css",
+          "path": "modules/plugins/tools/plugin-center/plugin-center.css",
+          "sha256": "6504e6fa72f2273b7c948c18ce11aaf5406b00b0467e3c63c977fc220d561939",
+          "bytes": 8411
+        },
+        {
+          "target": "tools/plugin-center/plugin-center.js",
+          "path": "modules/plugins/tools/plugin-center/plugin-center.js",
+          "sha256": "d50c5cbfdede09cf618a42de53b71572f1fe710f5b64f8406d0895f4ddebdd94",
+          "bytes": 30562
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "粒子工坊 Studio",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "视觉参数与创作面板",
+      "files": [
+        {
+          "target": "studio/studio.css",
+          "path": "modules/studio/studio/studio.css",
+          "sha256": "e24795e143419ee7d921bba5a6086c021c812a532a0afd9cb21a2aa700d26a24",
+          "bytes": 26362
+        },
+        {
+          "target": "studio/studio.js",
+          "path": "modules/studio/studio/studio.js",
+          "sha256": "d8be43020601f4b553e93dae519ee9d4785b43889c001adf160d6924956f8714",
+          "bytes": 94613
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "DJ 混音实验室",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "双盘打碟与实时效果器",
+      "files": [
+        {
+          "target": "lab/ascii-logos.html",
+          "path": "modules/lab/lab/ascii-logos.html",
+          "sha256": "593730bd816e670661a1e5d5636d7456faba12fe43d6a3f006f0ba449e2613b1",
+          "bytes": 47593
+        },
+        {
+          "target": "lab/dj-engine.js",
+          "path": "modules/lab/lab/dj-engine.js",
+          "sha256": "3a4e9c4c9ea146d20ceb97aad849d94c1d2c94baea31a859f82246096064ca89",
+          "bytes": 36118
+        },
+        {
+          "target": "lab/dj.css",
+          "path": "modules/lab/lab/dj.css",
+          "sha256": "204ce187aa81c1ce2d5d562842deb532d28f172229ba238ad2047edaca096fa6",
+          "bytes": 19646
+        },
+        {
+          "target": "lab/dj.js",
+          "path": "modules/lab/lab/dj.js",
+          "sha256": "943ceb209c7dafcb1a5adf4de9dcb3e6bfaab8512c655a16c760ad8b3aed2f31",
+          "bytes": 56515
+        }
+      ]
+    },
+    {
+      "id": "myalbums",
+      "name": "我的专辑 / 歌单页",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "专辑、歌手、歌单与本地曲库浏览模块",
+      "files": [
+        {
+          "target": "pages/album.js",
+          "path": "modules/myalbums/pages/album.js",
+          "sha256": "48556957913ae2a675ec0554fb8430cbfc1cfa8680f6089825ed3d8fb95f8c95",
+          "bytes": 8125
+        },
+        {
+          "target": "pages/artist.js",
+          "path": "modules/myalbums/pages/artist.js",
+          "sha256": "2e5dcd3325a77e59bb8f126e4d9b18295985aa0511791381693a53ed5e3c9928",
+          "bytes": 18592
+        },
+        {
+          "target": "pages/collection.js",
+          "path": "modules/myalbums/pages/collection.js",
+          "sha256": "7bc1fc0d792f8040e920e746f086c4a3392df9a01c448298e7ce73cabf0a8ccd",
+          "bytes": 7849
+        },
+        {
+          "target": "pages/local.js",
+          "path": "modules/myalbums/pages/local.js",
+          "sha256": "7cdfc041ba9a1d5812d58ad389901f1ce4698e97b01023d6935f87de8bfc5e55",
+          "bytes": 23010
+        },
+        {
+          "target": "pages/myalbums.js",
+          "path": "modules/myalbums/pages/myalbums.js",
+          "sha256": "2b4ea8d73543b80906a5b858b9bebd9d715a91fef82622d8879f2fe77b8b565f",
+          "bytes": 80238
+        },
+        {
+          "target": "pages/nav.js",
+          "path": "modules/myalbums/pages/nav.js",
+          "sha256": "3f5fdf6a1be54362844ec137a3e9a492b035c863ff5aa089004041e48f3a7363",
+          "bytes": 5624
+        },
+        {
+          "target": "pages/pages.css",
+          "path": "modules/myalbums/pages/pages.css",
+          "sha256": "fa10adee79087be372f77127ea30eb6e27e1477e0d311900f78d988c537af0c9",
+          "bytes": 43813
+        },
+        {
+          "target": "pages/util.js",
+          "path": "modules/myalbums/pages/util.js",
+          "sha256": "3dff5d0f8d4d6f108d9a3184d21792a805ddb595a2d2a0b618d5294cd17ebdae",
+          "bytes": 3976
+        }
+      ]
+    },
+    {
+      "id": "migrate",
+      "name": "歌单迁移",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "跨平台歌单导入导出工具",
+      "files": [
+        {
+          "target": "migrate.css",
+          "path": "modules/migrate/migrate.css",
+          "sha256": "f0c7cbd355870662acc2de309b80e7adc724bda96c2aeb0535e5fb9f450f9e46",
+          "bytes": 24191
+        },
+        {
+          "target": "migrate.js",
+          "path": "modules/migrate/migrate.js",
+          "sha256": "44e19631969af6002e1a299f368200fefebae0dcd6fa23bf9fe08b290aefca80",
+          "bytes": 74003
+        }
+      ]
+    },
+    {
+      "id": "ui-audio-eq",
+      "name": "音质与音效引擎",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "均衡器、空间混响与音质调节面板",
+      "files": [
+        {
+          "target": "audio/eq-engine.js",
+          "path": "modules/ui-audio-eq/audio/eq-engine.js",
+          "sha256": "19968628443e7f8f7f09d3c6a7a97b09f8a95299111fc4d6004b89113f6edc56",
+          "bytes": 26347
+        },
+        {
+          "target": "audio/eq-ui.js",
+          "path": "modules/ui-audio-eq/audio/eq-ui.js",
+          "sha256": "2b4d4f01cf344a8670c25697763c85b4e7b8421105c0cccc4f2450345dd14905",
+          "bytes": 40431
+        },
+        {
+          "target": "audio/eq.css",
+          "path": "modules/ui-audio-eq/audio/eq.css",
+          "sha256": "95cf38d79541b35e50f71b4fb78d5e384a5b833486468e35bb0a25ac33179669",
+          "bytes": 17675
+        },
+        {
+          "target": "audio/glide.js",
+          "path": "modules/ui-audio-eq/audio/glide.js",
+          "sha256": "121b34936d4c44f14788d7ebdf19f5f4e926cb1e2a3911d85cb8060a4b75c541",
+          "bytes": 29510
+        }
+      ]
+    },
+    {
+      "id": "ui-playbar-widgets",
+      "name": "播放条与定时组件",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "底栏抽屉、播放布局、定时关闭、唤醒音量与播放队列",
+      "files": [
+        {
+          "target": "playbar-drawer.css",
+          "path": "modules/ui-playbar-widgets/playbar-drawer.css",
+          "sha256": "98210f02801d8a589a4e0071247046a201a3647390935d353d033f04fc0d5a6a",
+          "bytes": 6290
+        },
+        {
+          "target": "playbar-drawer.js",
+          "path": "modules/ui-playbar-widgets/playbar-drawer.js",
+          "sha256": "f4abb0320453972478fdd9670ca413d21057094b851295b8a2422b74e9d76a79",
+          "bytes": 15597
+        },
+        {
+          "target": "player-layouts/player-layouts.css",
+          "path": "modules/ui-playbar-widgets/player-layouts/player-layouts.css",
+          "sha256": "0458bb92c510d9ad43ed92ae863c2cb5cdff23a9b2a9c685c01ad361a1b325d2",
+          "bytes": 25427
+        },
+        {
+          "target": "player-layouts/player-layouts.js",
+          "path": "modules/ui-playbar-widgets/player-layouts/player-layouts.js",
+          "sha256": "835b330f080d99651e40a69511bf0c8492bce7e5bef79ecf8644273ea939dfac",
+          "bytes": 5660
+        },
+        {
+          "target": "sleep-timer.css",
+          "path": "modules/ui-playbar-widgets/sleep-timer.css",
+          "sha256": "b860a6f3efeaab423834322efc91932405b384deb4f66199240f715ef13529d7",
+          "bytes": 10760
+        },
+        {
+          "target": "sleep-timer.js",
+          "path": "modules/ui-playbar-widgets/sleep-timer.js",
+          "sha256": "99c1c69d0c03d7d3b971f593fe64d1ca3862e7ccafea2ee5213efabacc75b5a1",
+          "bytes": 36070
+        },
+        {
+          "target": "snow-queue.css",
+          "path": "modules/ui-playbar-widgets/snow-queue.css",
+          "sha256": "e8d20958eb43140e04103f84161df716c8b525f455ace5a209544367517ebba3",
+          "bytes": 22033
+        },
+        {
+          "target": "snow-queue.js",
+          "path": "modules/ui-playbar-widgets/snow-queue.js",
+          "sha256": "eda4896980d7c8ed6da6bde3c3baa13f59580982c94afb1c9a28367fd9441e26",
+          "bytes": 41518
+        },
+        {
+          "target": "wake-volume.css",
+          "path": "modules/ui-playbar-widgets/wake-volume.css",
+          "sha256": "b1bd144ba12e692eca035c7ffb02d8d32faa4952ef921a028ea23cf38577e6b3",
+          "bytes": 4837
+        },
+        {
+          "target": "wake-volume.js",
+          "path": "modules/ui-playbar-widgets/wake-volume.js",
+          "sha256": "469e0913fa725ad59369c923f956b74d6a3110e77e37e82f56a10988eafe87e2",
+          "bytes": 17394
+        }
+      ]
+    },
+    {
+      "id": "ui-themes",
+      "name": "主题皮肤包",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "内置风格主题样式集合",
+      "files": [
+        {
+          "target": "themes/base.css",
+          "path": "modules/ui-themes/themes/base.css",
+          "sha256": "230c4c2e55d44e9530bbfb32311add3327f72cdd7674c68b34a50d8995bcdd97",
+          "bytes": 81360
+        },
+        {
+          "target": "themes/bauhaus.css",
+          "path": "modules/ui-themes/themes/bauhaus.css",
+          "sha256": "9f98aea2cb5eb8c38a80595aecce381ea69bce7eb602353f6d2a3abef47910d9",
+          "bytes": 6705
+        },
+        {
+          "target": "themes/constructivism.css",
+          "path": "modules/ui-themes/themes/constructivism.css",
+          "sha256": "19fad1bd7d8d48fee17bd49d87a6b87cfee9a2d020471b8bf7ff406b4106b775",
+          "bytes": 7089
+        },
+        {
+          "target": "themes/flat.css",
+          "path": "modules/ui-themes/themes/flat.css",
+          "sha256": "7b36b34eedf43cdbc274c0ad2820be9cd3bd4e36792d0a33340a6ca6e56405b0",
+          "bytes": 10596
+        },
+        {
+          "target": "themes/memphis.css",
+          "path": "modules/ui-themes/themes/memphis.css",
+          "sha256": "c376eb3086dbcb9aacf7d52fb94e655c2e4692ee920141359b3e2016aa1b1d58",
+          "bytes": 4652
+        },
+        {
+          "target": "themes/pop.css",
+          "path": "modules/ui-themes/themes/pop.css",
+          "sha256": "4e8759c97db2e1f77729b89bbd673e2db521d5d2bd99b5e2f82162a4825cdf8a",
+          "bytes": 4626
+        },
+        {
+          "target": "themes/skeuo.css",
+          "path": "modules/ui-themes/themes/skeuo.css",
+          "sha256": "35f30dc2bab075895ac511401d31285b724949bcfdbbc21ae1f74d92ad40997e",
+          "bytes": 11473
+        },
+        {
+          "target": "themes/swiss.css",
+          "path": "modules/ui-themes/themes/swiss.css",
+          "sha256": "2a4b724012b824ef0a7754de737fec94c49bfc35ae6a05c52ca1802840ccdabb",
+          "bytes": 9155
+        },
+        {
+          "target": "themes/theme.js",
+          "path": "modules/ui-themes/themes/theme.js",
+          "sha256": "09283892b399c7cb9e89a916bf11c3fc7d134b47af0beffa4a07a9dd16161ef9",
+          "bytes": 7993
+        },
+        {
+          "target": "themes/timeline.css",
+          "path": "modules/ui-themes/themes/timeline.css",
+          "sha256": "945077cff24f8107cb0813100cc1a23a5ff195fc30133a2ab8e5f91233fce1bf",
+          "bytes": 5195
+        },
+        {
+          "target": "themes/web1.css",
+          "path": "modules/ui-themes/themes/web1.css",
+          "sha256": "263c858c261be8bcac001c2ac55aa0d1fe06630bc963cff44ef3d2d3f7486991",
+          "bytes": 8844
+        },
+        {
+          "target": "themes/y2k.css",
+          "path": "modules/ui-themes/themes/y2k.css",
+          "sha256": "a1ded2e7dd549dca17ec3f418e73b3f90e9f7cdf48180326bddd0d6771bc67ce",
+          "bytes": 7832
+        }
+      ]
+    },
+    {
+      "id": "ui-hall-bgfx",
+      "name": "大厅背景与白噪音",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "大厅动效背景、工具背景与氛围白噪音",
+      "files": [
+        {
+          "target": "bg-sound.css",
+          "path": "modules/ui-hall-bgfx/bg-sound.css",
+          "sha256": "9c40a06db1a4f31b6d8722d41e8b2656a85657ce55337574f6b4fe2307b08e95",
+          "bytes": 5914
+        },
+        {
+          "target": "bg-sound.js",
+          "path": "modules/ui-hall-bgfx/bg-sound.js",
+          "sha256": "16f3bbd02e5761be57d2383288c69a581a2c3eec7483ca0d9cebc42cb75f3872",
+          "bytes": 7644
+        },
+        {
+          "target": "hall/accounts.js",
+          "path": "modules/ui-hall-bgfx/hall/accounts.js",
+          "sha256": "b0da691c988d6b4bd5c156316bb4959388fac0cee907d407dabe4a11f42c333f",
+          "bytes": 13197
+        },
+        {
+          "target": "hall/bgfx/aurora.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/aurora.js",
+          "sha256": "b991d15d3dab9ede1bcd109f6528da6cf77d72825bdae7ea3ac0a94118f8f691",
+          "bytes": 17468
+        },
+        {
+          "target": "hall/bgfx/beams.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/beams.js",
+          "sha256": "2f9ad80cc45b2a6286983d06a7fa735cbba2e92b55d3a17ccecb7fbabb9519f2",
+          "bytes": 22878
+        },
+        {
+          "target": "hall/bgfx/bg-beams.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/bg-beams.js",
+          "sha256": "52732f44d70e0d62eb0da7185f92367ffc5b7a15f1c332002e77d1415156e9e5",
+          "bytes": 23274
+        },
+        {
+          "target": "hall/bgfx/bgfx.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/bgfx.js",
+          "sha256": "54c28da4f11b475b83f176a5c8c86be70939e6f4c1e107aaabbde63a5f580525",
+          "bytes": 9594
+        },
+        {
+          "target": "hall/bgfx/darkveil.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/darkveil.js",
+          "sha256": "0fad1043e98fd76b163d5f9b106d6d6be89fda727bf78379caab55f3698910e8",
+          "bytes": 28465
+        },
+        {
+          "target": "hall/bgfx/dither.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/dither.js",
+          "sha256": "24ab4c59eeea74af649ef50d58739147af3f7a4e58c0cf541072bdfd6e1bacc6",
+          "bytes": 25837
+        },
+        {
+          "target": "hall/bgfx/gradient-blinds.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/gradient-blinds.js",
+          "sha256": "3f5bd303d475ea84965ed25d32a3b633014846a896bf5ddbf5332010f12e498e",
+          "bytes": 21593
+        },
+        {
+          "target": "hall/bgfx/gradient-waves.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/gradient-waves.js",
+          "sha256": "610b977c2fefe7378d1465228ab57bb61ddc42ba8605714c57999a321af5222a",
+          "bytes": 25368
+        },
+        {
+          "target": "hall/bgfx/iridescence.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/iridescence.js",
+          "sha256": "20428a3eb8c1ab50e06e461f08c4b9924464913365e2f8aaede92e5afc937f6a",
+          "bytes": 21822
+        },
+        {
+          "target": "hall/bgfx/line-waves.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/line-waves.js",
+          "sha256": "12be86f210c6ec3f6b0559e9ce6311990d23a50fe301b1d78967e3312ef33435",
+          "bytes": 20820
+        },
+        {
+          "target": "hall/bgfx/liquid-chrome.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/liquid-chrome.js",
+          "sha256": "b6327e95b2e64dd7b52aa99a1672221951a7f15c965f42d533cc48bef300acd5",
+          "bytes": 27013
+        },
+        {
+          "target": "hall/bgfx/plasma-wave.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/plasma-wave.js",
+          "sha256": "8222fc37020cfc0fb26bd95c0c0c5a9875d2f9c7e7f95396d82f12c73bc6d57a",
+          "bytes": 25095
+        },
+        {
+          "target": "hall/bgfx/registry.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/registry.js",
+          "sha256": "ae628fdedc1fc2233ad7fd753b799cdb9bdfc3cbccbe93f9c2666216e773cf5b",
+          "bytes": 6376
+        },
+        {
+          "target": "hall/bgfx/silk.js",
+          "path": "modules/ui-hall-bgfx/hall/bgfx/silk.js",
+          "sha256": "dfb4a054a08924142825531abd1f475593d8db4fb3c9ec9187d929f3a49418ac",
+          "bytes": 23385
+        },
+        {
+          "target": "hall/canvas-reveal.css",
+          "path": "modules/ui-hall-bgfx/hall/canvas-reveal.css",
+          "sha256": "c011682ce0cbb362f22afba583891a69f468bd7bcc02387c3c77502ecd902ece",
+          "bytes": 3593
+        },
+        {
+          "target": "hall/canvas-reveal.js",
+          "path": "modules/ui-hall-bgfx/hall/canvas-reveal.js",
+          "sha256": "9d25a52cb871affeca07a22381a75fc9be25e01604d523400d3ea48cee6dfe19",
+          "bytes": 37680
+        },
+        {
+          "target": "hall/circular-carousel.css",
+          "path": "modules/ui-hall-bgfx/hall/circular-carousel.css",
+          "sha256": "92433a70f393c7151cc3643473487a120abda2d879a992cba4ecbb0d1608c772",
+          "bytes": 16092
+        },
+        {
+          "target": "hall/circular-carousel.js",
+          "path": "modules/ui-hall-bgfx/hall/circular-carousel.js",
+          "sha256": "32eb62594f7fe33424ac3e6fc5469b2ca15cd70552320bc710a40a80e1d7b4a0",
+          "bytes": 105342
+        },
+        {
+          "target": "hall/dock.js",
+          "path": "modules/ui-hall-bgfx/hall/dock.js",
+          "sha256": "de25eb5194226981d44001056a307925a090fdad785341c579df57558b0b1527",
+          "bytes": 6548
+        },
+        {
+          "target": "hall/glass-surface.js",
+          "path": "modules/ui-hall-bgfx/hall/glass-surface.js",
+          "sha256": "79b017df73e99523fbf31ca0dbbdc18dae1f40371cfea6a2143e04586bf0c227",
+          "bytes": 10620
+        },
+        {
+          "target": "hall/grainient.js",
+          "path": "modules/ui-hall-bgfx/hall/grainient.js",
+          "sha256": "0be263b0da632516e69a4045520be57d9ec2db0bfc8494b723e76e27e0f1aa40",
+          "bytes": 27134
+        },
+        {
+          "target": "hall/option-wheel.js",
+          "path": "modules/ui-hall-bgfx/hall/option-wheel.js",
+          "sha256": "73f6d9b02affdc4f8c0d4614108bf89ced0e3e10cc85e1e213d3b1b37b193362",
+          "bytes": 10100
+        },
+        {
+          "target": "hall/pixel-card.js",
+          "path": "modules/ui-hall-bgfx/hall/pixel-card.js",
+          "sha256": "b6895671cad52b54e0d39e137ddffc03302756436067c0b192a93b7ae328d917",
+          "bytes": 16387
+        },
+        {
+          "target": "hall/rubber-segment.css",
+          "path": "modules/ui-hall-bgfx/hall/rubber-segment.css",
+          "sha256": "dd8c4ecccaaea2de66babdd8dbc666431f00b11f55369414a57f3a659e2e9c87",
+          "bytes": 6627
+        },
+        {
+          "target": "hall/rubber-segment.js",
+          "path": "modules/ui-hall-bgfx/hall/rubber-segment.js",
+          "sha256": "813d5d59781057fd63c34db6348dfb8bf01753da7f65bc699cf63457c8a988f2",
+          "bytes": 33983
+        },
+        {
+          "target": "hall/stage-media.js",
+          "path": "modules/ui-hall-bgfx/hall/stage-media.js",
+          "sha256": "8a543ac9a088315aa42c435e6f3c7af517389553c421c1aabfde61e6fd4f1abb",
+          "bytes": 8082
+        },
+        {
+          "target": "tools-bg.css",
+          "path": "modules/ui-hall-bgfx/tools-bg.css",
+          "sha256": "9361c107aa59f4b687f1ba7ff9f5db9e78a4b9ef2ca9c1587de38c76664b646a",
+          "bytes": 19500
+        },
+        {
+          "target": "tools-bg.js",
+          "path": "modules/ui-hall-bgfx/tools-bg.js",
+          "sha256": "4edf47760b51c51c81741f1eb9fd0ac7a7a2e23bde27f19b4a4a3ab43f1b65ee",
+          "bytes": 136802
+        }
+      ]
+    },
+    {
+      "id": "svc-qq",
+      "name": "QQ 音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "QQ 音乐边车接口解析脚本（热更后自动无感重启边车）",
+      "files": [
+        {
+          "target": "services/qq-api/start.mjs",
+          "path": "modules/svc-qq/services/qq-api/start.mjs",
+          "sha256": "2a59f9c94b06397883c3b33adeb79b2c7d2d78c77ad89d16192cb7f83e64db70",
+          "bytes": 16091
+        }
+      ]
+    },
+    {
+      "id": "svc-netease",
+      "name": "网易云音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "网易云扫码登录与接口边车脚本",
+      "files": [
+        {
+          "target": "services/netease-api/harvest-core.mjs",
+          "path": "modules/svc-netease/services/netease-api/harvest-core.mjs",
+          "sha256": "1ef5852b337b9cf65344f6c65021adb43c185c8a287f5d966b3058832c2621fb",
+          "bytes": 8328
+        },
+        {
+          "target": "services/netease-api/start.mjs",
+          "path": "modules/svc-netease/services/netease-api/start.mjs",
+          "sha256": "65ab2be977a785863bc666fa4f17aa1f852dd535d3a2ff9fd8adfc858a42a7d5",
+          "bytes": 13467
+        }
+      ]
+    },
+    {
+      "id": "svc-kugou",
+      "name": "酷狗音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "酷狗普通版/概念版边车接口脚本",
+      "files": [
+        {
+          "target": "services/kugou-api/start.mjs",
+          "path": "modules/svc-kugou/services/kugou-api/start.mjs",
+          "sha256": "e67fe83a218db481c7de42a93dc02d5a298cb8010dc9d45b6576d81022d3d4c8",
+          "bytes": 16376
+        }
+      ]
+    },
+    {
+      "id": "svc-qishui",
+      "name": "汽水音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "汽水音乐边车与扫码脚本",
+      "files": [
+        {
+          "target": "services/qishui-api/qr.mjs",
+          "path": "modules/svc-qishui/services/qishui-api/qr.mjs",
+          "sha256": "da2d06443d2973d2a5e7a54aee69917e809a71fc41ae3594f9600041a4c2e626",
+          "bytes": 6289
+        },
+        {
+          "target": "services/qishui-api/start.mjs",
+          "path": "modules/svc-qishui/services/qishui-api/start.mjs",
+          "sha256": "717507d910ad16a31b793d069b3b03ba4ea2600addc0dbcbecb4be12c4e21567",
+          "bytes": 32752
+        }
+      ]
+    },
+    {
+      "id": "svc-bodian",
+      "name": "波点音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "波点音乐边车接口脚本",
+      "files": [
+        {
+          "target": "services/bodian-api/start.mjs",
+          "path": "modules/svc-bodian/services/bodian-api/start.mjs",
+          "sha256": "6759900a5d599cdf774641f10c64b5d765e8bcaf146df6b94067b1419a0bbebc",
+          "bytes": 19107
+        }
+      ]
+    },
+    {
+      "id": "svc-kuwo",
+      "name": "酷我音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "notes": "酷我音乐零依赖边车脚本",
+      "files": [
+        {
+          "target": "services/kuwo-api/start.mjs",
+          "path": "modules/svc-kuwo/services/kuwo-api/start.mjs",
+          "sha256": "c5f5fe39c110b55612c5a4153afded9d1538969c4cde857da9381ebce1d28136",
+          "bytes": 35111
+        }
+      ]
     }
   ]
 }

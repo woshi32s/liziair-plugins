@@ -1,0 +1,279 @@
+{
+  "appVersion": "1.2.0",
+  "modules": [
+    {
+      "id": "core-shell",
+      "name": "核心界面热补丁",
+      "scope": "core",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "主界面、液态栏、播放器逻辑与样式热补丁（含 8 秒启动自检与异常自动回滚）",
+      "sources": [
+        "public/index.html",
+        "public/app.js",
+        "public/app.css",
+        "public/player.js",
+        "public/api.js",
+        "public/tokens.css"
+      ]
+    },
+    {
+      "id": "stage-715-handwriting",
+      "name": "715 · 手写视觉形态",
+      "scope": "stages",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "真实笔顺与书法字体融合渲染形态",
+      "sources": [
+        "public/stages/715-handwriting.html"
+      ]
+    },
+    {
+      "id": "videoexport",
+      "name": "视频导出",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "支持后台渲染、实时进度与防卡死导出界面",
+      "sources": [
+        "public/tools/video-export/**"
+      ]
+    },
+    {
+      "id": "sing",
+      "name": "人声跟唱 / 去人声",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "极速单次 44.1kHz 解码与空闲自动预分离下一首",
+      "sources": [
+        "public/tools/sing/**"
+      ]
+    },
+    {
+      "id": "ringescape",
+      "name": "破环解压",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "支持丝滑滑杆拖动旋转与直接角度操控",
+      "sources": [
+        "public/tools/ring-escape/**"
+      ]
+    },
+    {
+      "id": "spatial",
+      "name": "空间音频",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "3D 空间声场定位与交互面板",
+      "sources": [
+        "public/tools/spatial/**"
+      ]
+    },
+    {
+      "id": "wallpaper",
+      "name": "动态壁纸",
+      "scope": "tools",
+      "platform": "desktop",
+      "minAppVersion": "1.2.0",
+      "notes": "桌面动态壁纸管理与预览页",
+      "sources": [
+        "public/tools/wallpaper/**",
+        "public/wallpaper.html"
+      ]
+    },
+    {
+      "id": "worldcup",
+      "name": "歌单锦标赛",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "歌曲两两对决淘汰赛",
+      "sources": [
+        "public/tools/worldcup/**"
+      ]
+    },
+    {
+      "id": "plugins",
+      "name": "扩展中心",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "插件仓库浏览、安装与本地导入界面",
+      "sources": [
+        "public/tools/plugin-center/**"
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "粒子工坊 Studio",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "视觉参数与创作面板",
+      "sources": [
+        "public/studio/**"
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "DJ 混音实验室",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "双盘打碟与实时效果器",
+      "sources": [
+        "public/lab/**"
+      ]
+    },
+    {
+      "id": "myalbums",
+      "name": "我的专辑 / 歌单页",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "专辑、歌手、歌单与本地曲库浏览模块",
+      "sources": [
+        "public/pages/**"
+      ]
+    },
+    {
+      "id": "migrate",
+      "name": "歌单迁移",
+      "scope": "tools",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "跨平台歌单导入导出工具",
+      "sources": [
+        "public/migrate.js",
+        "public/migrate.css"
+      ]
+    },
+    {
+      "id": "ui-audio-eq",
+      "name": "音质与音效引擎",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "均衡器、空间混响与音质调节面板",
+      "sources": [
+        "public/audio/**"
+      ]
+    },
+    {
+      "id": "ui-playbar-widgets",
+      "name": "播放条与定时组件",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "底栏抽屉、播放布局、定时关闭、唤醒音量与播放队列",
+      "sources": [
+        "public/playbar-drawer.js",
+        "public/playbar-drawer.css",
+        "public/sleep-timer.js",
+        "public/sleep-timer.css",
+        "public/wake-volume.js",
+        "public/wake-volume.css",
+        "public/snow-queue.js",
+        "public/snow-queue.css",
+        "public/player-layouts/**"
+      ]
+    },
+    {
+      "id": "ui-themes",
+      "name": "主题皮肤包",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "内置风格主题样式集合",
+      "sources": [
+        "public/themes/**"
+      ]
+    },
+    {
+      "id": "ui-hall-bgfx",
+      "name": "大厅背景与白噪音",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "大厅动效背景、工具背景与氛围白噪音",
+      "sources": [
+        "public/hall/**",
+        "public/tools-bg.js",
+        "public/tools-bg.css",
+        "public/bg-sound.js",
+        "public/bg-sound.css"
+      ]
+    },
+    {
+      "id": "svc-qq",
+      "name": "QQ 音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "QQ 音乐边车接口解析脚本（热更后自动无感重启边车）",
+      "sources": [
+        "services/qq-api/start.mjs"
+      ]
+    },
+    {
+      "id": "svc-netease",
+      "name": "网易云音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "网易云扫码登录与接口边车脚本",
+      "sources": [
+        "services/netease-api/start.mjs",
+        "services/netease-api/harvest-core.mjs"
+      ]
+    },
+    {
+      "id": "svc-kugou",
+      "name": "酷狗音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "酷狗普通版/概念版边车接口脚本",
+      "sources": [
+        "services/kugou-api/start.mjs"
+      ]
+    },
+    {
+      "id": "svc-qishui",
+      "name": "汽水音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "汽水音乐边车与扫码脚本",
+      "sources": [
+        "services/qishui-api/start.mjs",
+        "services/qishui-api/qr.mjs"
+      ]
+    },
+    {
+      "id": "svc-bodian",
+      "name": "波点音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "波点音乐边车接口脚本",
+      "sources": [
+        "services/bodian-api/start.mjs"
+      ]
+    },
+    {
+      "id": "svc-kuwo",
+      "name": "酷我音乐音源适配",
+      "scope": "services",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "酷我音乐零依赖边车脚本",
+      "sources": [
+        "services/kuwo-api/start.mjs"
+      ]
+    }
+  ]
+}

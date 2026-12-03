@@ -1,0 +1,578 @@
+/* ==================================================================
+   大厅「每日推荐」& 沉浸「选歌」· 52 套 React Bits Pro 风格 3D 展示引擎
+   由 circular-carousel.js 自己注入，不依赖 app.css / app.js。
+   结构：
+     .hcc                      全屏固定覆盖层（z-index 240）
+       .hcc__fx                纯静态渐变/星轨装饰层（按 data-fx 切换，零 blur 回读）
+       .hcc__bar               顶部单行控制条（上一款 / 当前样式▾ / 下一款 / 常驻对比 / 关闭）
+       .hcc__drawer            点击「当前样式▾」展开的 52 款分类速选抽屉
+       .hcc__view              透视舞台
+         .hcc__camera          整体机位 / 倾角
+           .hcc__ring          槽位容器
+             .hcc__slot        6DoF 位姿槽位（虚拟化复用 ~19 节点支持无限歌单）
+               .hcc__vinyl     唱片导轨 / 黑胶箱专用旋转黑胶
+               .marq__card     克隆真实歌曲卡片
+               .hcc__shade     远端景深压暗层
+   ================================================================== */
+.hcc {
+  position: fixed;
+  top: 0;  right: 0;  bottom: 0;  left: 0;
+  z-index: 240;
+  overflow: hidden;
+  color: inherit;
+  /* 不要 backdrop-filter：环转动时整屏每帧重算模糊会直接掉帧 */
+  background:
+    radial-gradient(118% 86% at 50% 46%,
+      rgba(6, 8, 14, .42) 0%,
+      rgba(6, 8, 14, .72) 58%,
+      rgba(4, 5, 9, .88) 100%);
+  opacity: 0;
+  transition: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  outline: none;
+}
+.hcc.is-open { opacity: 1; }
+.hcc.is-drag { cursor: grabbing; }
+.hcc.is-closing { pointer-events: none; transition: none; }
+
+/* ---------------- 可选静态氛围装饰层（零性能开销） ---------------- */
+.hcc__fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.hcc[data-fx="gradient"] .hcc__fx {
+  opacity: 1;
+  background:
+    radial-gradient(46% 42% at 50% 52%, rgba(251, 146, 60, 0.20) 0%, rgba(168, 85, 247, 0.12) 44%, transparent 74%),
+    radial-gradient(62% 52% at 50% 54%, rgba(56, 189, 248, 0.12) 0%, transparent 72%);
+}
+.hcc[data-fx="spotlight"] .hcc__fx {
+  opacity: 1;
+  background:
+    radial-gradient(32% 48% at 50% 48%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0.42) 86%);
+}
+.hcc[data-fx="iris"] .hcc__fx {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 18%, rgba(4, 6, 12, 0.25) 36%, rgba(3, 4, 8, 0.72) 66%);
+}
+.hcc[data-fx="constellation"] .hcc__fx {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 50% 50%,
+      transparent 28%,
+      rgba(255, 255, 255, 0.07) 28.2%,
+      transparent 28.5%,
+      transparent 44%,
+      rgba(255, 255, 255, 0.05) 44.2%,
+      transparent 44.5%);
+}
+.hcc[data-fx="mirror"] .hcc__fx {
+  opacity: 1;
+  background:
+    linear-gradient(180deg,
+      transparent 56%,
+      rgba(255, 255, 255, 0.06) 62%,
+      rgba(255, 255, 255, 0.015) 70%,
+      transparent 86%);
+}
+
+/* ---------------- 透视舞台 ---------------- */
+.hcc__view {
+  position: absolute;
+  left: var(--hcc-cx, 50vw);
+  top: var(--hcc-cy, 50vh);
+  width: 0;
+  height: 0;
+  perspective: var(--hcc-persp, 2400px);
+  perspective-origin: 50% 50%;
+}
+
+.hcc__camera,
+.hcc__ring,
+.hcc__slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.hcc__camera { will-change: transform; }
+.hcc__ring { will-change: transform; }
+
+/* ---------------- 卡片本体 ---------------- */
+.hcc__card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--hcc-card-w, 168px);
+  height: var(--hcc-card-h, 208px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(-50%, -50%) translateZ(0);
+  -webkit-tap-highlight-color: transparent;
+}
+.hcc__card .marq__art {
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, currentColor 18%, transparent),
+    0 10px 22px -16px rgba(0, 0, 0, .7);
+  transition: transform 220ms var(--ease-out, cubic-bezier(.2, .8, .2, 1)),
+              box-shadow 220ms var(--ease-out, cubic-bezier(.2, .8, .2, 1)),
+              border-radius 220ms ease;
+}
+.hcc__card:hover .marq__art {
+  transform: translateY(-4px) scale(1.012);
+}
+.hcc__card .marq__art.hcc__art--empty {
+  background:
+    radial-gradient(82% 82% at 50% 36%,
+      color-mix(in oklch, currentColor 14%, transparent),
+      transparent 72%),
+    color-mix(in oklch, currentColor 7%, transparent);
+}
+.hcc__card .marq__art.hcc__art--empty::after {
+  content: '无封面';
+  position: absolute;
+  top: 0;  right: 0;  bottom: 0;  left: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  letter-spacing: .12em;
+  opacity: .6;
+  pointer-events: none;
+}
+.hcc__card .marq__art img.hcc__img--fail { display: none; }
+.hcc__card b { font-size: 14px; }
+.hcc__card em { font-size: 11.5px; }
+.hcc__card b,
+.hcc__card em { text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+
+.hcc__shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--hcc-card-w, 168px);
+  height: var(--hcc-card-h, 208px);
+  border-radius: 10px;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateZ(2.5px);
+}
+
+/* ---------------- 特殊风格细节装饰（圆形/液态/棱镜/胶片/黑胶） ---------------- */
+.hcc__vinyl {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(-1 * var(--hcc-card-h, 208px) / 2 + var(--hcc-card-w, 168px) / 2);
+  width: calc(var(--hcc-card-w, 168px) * 0.88);
+  height: calc(var(--hcc-card-w, 168px) * 0.88);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) translate3d(0%, 0, -2.5px) scale(0.92);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+.hcc[data-fx="vinyl"] .hcc__vinyl { display: block; }
+.hcc[data-fx="vinyl"] .hcc__slot.is-front .hcc__vinyl {
+  opacity: 1;
+  transform: translate(-50%, -50%) translate3d(32%, 0, -2.5px) scale(1);
+}
+.hcc__vinyl-disc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #14151a 0 11%,
+      rgba(255, 255, 255, 0.82) 11.5% 12.6%,
+      #d9623b 13% 28%,
+      rgba(255, 255, 255, 0.22) 28.5% 29.5%,
+      #181920 30% 100%),
+    repeating-radial-gradient(circle at 50% 50%,
+      rgba(255, 255, 255, 0.045) 0 1.5px,
+      transparent 1.5px 4.5px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+}
+.hcc[data-fx="vinyl"] .hcc__slot.is-front .hcc__vinyl-disc {
+  animation: hcc-vinyl-spin 8.5s linear infinite;
+}
+@keyframes hcc-vinyl-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Circles / Liquid Circles / Radial：圆形专辑封面 */
+.hcc[data-fx="circles"] .hcc__card .marq__art,
+.hcc[data-fx="circles"] .hcc__card.imm-card .imm-card__art,
+.hcc[data-fx="circles"] .hcc__shade,
+.hcc[data-fx="liquid"] .hcc__card .marq__art,
+.hcc[data-fx="liquid"] .hcc__card.imm-card .imm-card__art,
+.hcc[data-fx="liquid"] .hcc__shade {
+  border-radius: 50%;
+}
+.hcc[data-fx="circles"] .hcc__card,
+.hcc[data-fx="liquid"] .hcc__card {
+  text-align: center;
+}
+.hcc[data-fx="liquid"] .hcc__card .marq__art,
+.hcc[data-fx="liquid"] .hcc__card.imm-card .imm-card__art {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(125, 211, 252, 0.28),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.34),
+    0 14px 32px rgba(0, 0, 0, 0.56);
+}
+
+/* Prism / Kaleido：晶面描边 */
+.hcc[data-fx="prism"] .hcc__card .marq__art,
+.hcc[data-fx="prism"] .hcc__card.imm-card .imm-card__art {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    0 14px 30px -10px rgba(0, 0, 0, 0.68);
+}
+
+/* Film / Contact Sheet：胶片白边相框感 */
+.hcc[data-fx="film"] .hcc__card .marq__art,
+.hcc[data-fx="film"] .hcc__card.imm-card .imm-card__art {
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 10px 24px rgba(0, 0, 0, 0.62);
+}
+
+/* Mirror：正面卡底部柔和高光 */
+.hcc[data-fx="mirror"] .hcc__slot.is-front .hcc__card .marq__art,
+.hcc[data-fx="mirror"] .hcc__slot.is-front .hcc__card.imm-card .imm-card__art {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 18px 34px -8px rgba(255, 255, 255, 0.16),
+    0 22px 44px rgba(0, 0, 0, 0.72);
+}
+
+/* ---------------- 顶部紧凑单行控制条 + 52 款可展开抽屉 ---------------- */
+.hcc__bar {
+  position: absolute;
+  left: 50%;
+  top: max(14px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100vw - 20px);
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(22, 25, 36, 0.90) 0%, rgba(12, 14, 21, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 36px rgba(0, 0, 0, 0.48);
+  color: rgba(255, 255, 255, 0.90);
+  cursor: default;
+}
+.hcc__step,
+.hcc__cur,
+.hcc__act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.065);
+  color: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+.hcc__step {
+  width: 28px;
+  padding: 0;
+  font-size: 13px;
+}
+.hcc__cur {
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.hcc__cur.is-open {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111318;
+  font-weight: 600;
+}
+.hcc__cur-idx {
+  font-size: 11px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+.hcc__cur-sub {
+  font-size: 11px;
+  opacity: 0.62;
+  font-weight: 400;
+}
+.hcc__act {
+  padding: 0 10px;
+}
+.hcc__act.is-on {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+.hcc__act--x {
+  width: 28px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+}
+.hcc__step:hover,
+.hcc__cur:hover,
+.hcc__act:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+.hcc__cur.is-open:hover {
+  background: #ffffff;
+  color: #111318;
+}
+.hcc__step:active,
+.hcc__cur:active,
+.hcc__act:active { transform: scale(0.95); }
+.hcc__bar-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------------- 52 款样式总览抽屉 ---------------- */
+.hcc__drawer {
+  position: absolute;
+  left: 50%;
+  top: calc(max(14px, env(safe-area-inset-top)) + 46px);
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(860px, calc(100vw - 24px));
+  max-height: min(390px, 56vh);
+  padding: 10px 12px 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(18, 21, 31, 0.96) 0%, rgba(10, 12, 19, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 24px 64px rgba(0, 0, 0, 0.68);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  cursor: default;
+}
+.hcc__drawer[hidden] { display: none; }
+.hcc__cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.hcc__cat {
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.hcc__cat:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+.hcc__cat.is-on {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111318;
+  font-weight: 600;
+}
+.hcc__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.hcc__grid::-webkit-scrollbar { width: 6px; }
+.hcc__grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.hcc__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.hcc__item[hidden] { display: none; }
+.hcc__item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: #ffffff;
+}
+.hcc__item.is-on {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111318;
+}
+.hcc__item-n {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.56;
+}
+.hcc__item-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hcc__item-zh {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hcc__item-en {
+  font-size: 10px;
+  opacity: 0.58;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 780px) {
+  .hcc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hcc__cur-sub { display: none; }
+}
+
+.hcc__hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, .76);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+
+/* 沉浸胶囊抽屉（#imm-strip）里的卡片进 3D 环时按标准环卡尺寸放大 */
+.hcc__card.imm-card,
+.hcc__card.imm-card:hover {
+  flex: none;
+  width: var(--hcc-card-w, 168px);
+  max-width: none;
+  height: var(--hcc-card-h, 208px);
+  contain: none;
+  gap: 7px;
+  color: #ffffff;
+  opacity: 1 !important;
+  animation: none !important;
+  transform: translate(-50%, -50%) translateZ(0);
+  transition: none;
+}
+.hcc__card.imm-card .imm-card__play { display: none; }
+.hcc__card.imm-card .imm-card__art {
+  flex: none;
+  width: 100%;
+  height: var(--hcc-card-w, 168px);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 22px -16px rgba(0, 0, 0, .7);
+  transition: transform 220ms var(--ease-out, cubic-bezier(.2, .8, .2, 1)),
+              box-shadow 220ms var(--ease-out, cubic-bezier(.2, .8, .2, 1)),
+              border-radius 220ms ease;
+}
+.hcc__card.imm-card:hover .imm-card__art {
+  transform: translateY(-4px) scale(1.012);
+}
+.hcc__card.imm-card .imm-card__art.hcc__art--empty::after { content: ''; }
+.hcc__card.imm-card .imm-card__art img.hcc__img--fail { display: none; }
+.hcc__card.imm-card .imm-card__name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .96);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+}
+.hcc__card.imm-card .imm-card__sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .66);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+}
+
+#hall-marq,
+.hall-marq,
+#imm-strip {
+  transition: none;
+}
+#hall-marq.is-hcc-faded,
+.hall-marq.is-hcc-faded,
+#imm-strip.is-hcc-faded {
+  opacity: 0;
+  filter: none;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcc,
+  #hall-marq,
+  .hall-marq,
+  #imm-strip {
+    transition-duration: 1ms;
+  }
+  .hcc__card:hover .marq__art,
+  .hcc__card.imm-card:hover .imm-card__art { transform: none; }
+  .hcc[data-fx="vinyl"] .hcc__slot.is-front .hcc__vinyl-disc { animation: none; }
+}
