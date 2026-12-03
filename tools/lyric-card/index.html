@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>歌词卡片 · LIZI 扩展</title>
+<style>
+  :root {
+    --bg: #f5f5f3;
+    --panel: #ffffff;
+    --ink: #14161a;
+    --sub: #666c77;
+    --line: rgba(20, 22, 26, 0.1);
+    --accent: #14161a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    height: 100%;
+    min-height: 0;
+  }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow: auto; }
+  }
+  .side {
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: auto;
+  }
+  .hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hd h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .pill {
+    font-size: 11px;
+    color: var(--sub);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .track {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fafaf8;
+  }
+  .track b {
+    display: block;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .track span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--sub);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sec-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sub);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .tbtn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 7px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .tbtn.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .lines {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    max-height: 220px;
+    overflow: auto;
+    padding: 4px;
+    background: #fafaf8;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .line-item {
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .line-item:hover { background: rgba(20, 22, 26, 0.05); }
+  .line-item.sel {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 500;
+  }
+  .line-empty {
+    padding: 14px 10px;
+    font-size: 12px;
+    color: var(--sub);
+    text-align: center;
+  }
+  textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+  .acts {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .btn {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.pri {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn:hover { opacity: 0.9; }
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: auto;
+  }
+  .preview-wrap {
+    width: min(100%, 420px);
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+    background: #fff;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="hd">
+      <h1>歌词卡片</h1>
+      <span class="pill" id="sdk-status">连接中…</span>
+    </div>
+
+    <div class="track">
+      <b id="tr-title">等待播放曲目</b>
+      <span id="tr-sub">播放音乐后自动同步歌词，也可直接编辑下方文本</span>
+    </div>
+
+    <div>
+      <div class="sec-title"><span>版式风格</span></div>
+      <div class="themes" id="themes">
+        <button class="tbtn on" type="button" data-theme="paper">瑞士白纸</button>
+        <button class="tbtn" type="button" data-theme="vinyl">黑胶暗幕</button>
+        <button class="tbtn" type="button" data-theme="mist">雾灰玻璃</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">
+        <span>点选歌词（最多 6 句）</span>
+        <button id="btn-sync" type="button" style="border:0;background:none;color:inherit;cursor:pointer;font-size:11px;text-decoration:underline">刷新</button>
+      </div>
+      <div class="lines" id="lines">
+        <div class="line-empty">暂无同步歌词，可在下方自由输入</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title"><span>卡片文案（支持手动微调）</span></div>
+      <textarea id="custom-text" placeholder="每行一句歌词…">每一首歌
+都值得被放进一张安静的卡片里</textarea>
+    </div>
+
+    <div class="acts">
+      <button class="btn" id="btn-clear" type="button">清空勾选</button>
+      <button class="btn pri" id="btn-export" type="button">导出 PNG</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="preview-wrap">
+      <canvas id="cv" width="1080" height="1350"></canvas>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const statusEl = document.getElementById('sdk-status');
+  const titleEl = document.getElementById('tr-title');
+  const subEl = document.getElementById('tr-sub');
+  const linesEl = document.getElementById('lines');
+  const textEl = document.getElementById('custom-text');
+  const themesEl = document.getElementById('themes');
+
+  const THEMES = {
+    paper: {
+      bg: '#F7F6F2', bg2: '#EEECE5', ink: '#14161A', sub: '#6A707C',
+      rule: 'rgba(20,22,26,0.14)', badgeBg: '#14161A', badgeInk: '#FFFFFF', accent: '#D94438'
+    },
+    vinyl: {
+      bg: '#111318', bg2: '#1C2029', ink: '#F5F6F8', sub: '#979EA9',
+      rule: 'rgba(255,255,255,0.14)', badgeBg: '#F5F6F8', badgeInk: '#111318', accent: '#E85D4A'
+    },
+    mist: {
+      bg: '#DDE3EA', bg2: '#EEF2F6', ink: '#171C24', sub: '#566070',
+      rule: 'rgba(23,28,36,0.14)', badgeBg: '#171C24', badgeInk: '#FFFFFF', accent: '#2E66B8'
+    }
+  };
+
+  let curTheme = 'paper';
+  let curTrack = { name: 'LIZI Air', artists: '粒子播放器', album: '' };
+  let lyricLines = [];
+  let selectedIdx = new Set();
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function wrapLines(text, maxWidth, font) {
+    ctx.font = font;
+    const raw = String(text || '').replace(/\r/g, '').split('\n').map((s) => s.trim()).filter(Boolean);
+    const out = [];
+    for (const para of raw) {
+      let cur = '';
+      for (const ch of Array.from(para)) {
+        if (ctx.measureText(cur + ch).width > maxWidth && cur) {
+          out.push(cur);
+          cur = ch;
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) out.push(cur);
+    }
+    return out.slice(0, 10);
+  }
+
+  function drawCard() {
+    const W = cv.width, H = cv.height;
+    const th = THEMES[curTheme] || THEMES.paper;
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, th.bg);
+    grad.addColorStop(1, th.bg2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 柔和极简纹理圆晕
+    ctx.save();
+    const rg = ctx.createRadialGradient(W * 0.82, H * 0.16, 40, W * 0.82, H * 0.16, 540);
+    rg.addColorStop(0, curTheme === 'vinyl' ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.65)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // 顶部细标尺
+    const padX = 96;
+    ctx.strokeStyle = th.rule;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padX, 112);
+    ctx.lineTo(W - padX, 112);
+    ctx.stroke();
+
+    ctx.fillStyle = th.sub;
+    ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('LIZI AIR · LYRIC CARD', padX, 92);
+
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+    const dw = ctx.measureText(dateStr).width;
+    ctx.fillText(dateStr, W - padX - dw, 92);
+
+    // 引号强调点
+    ctx.fillStyle = th.accent;
+    ctx.beginPath();
+    ctx.arc(padX + 10, 212, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 主体歌词
+    const bodyFont = '600 56px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const wrapped = wrapLines(textEl.value || '每一首歌都值得被珍藏', W - padX * 2, bodyFont);
+    const lineH = 88;
+    const totalH = wrapped.length * lineH;
+    const startY = Math.max(296, Math.round((H - 280 - totalH) * 0.48) + 90);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = bodyFont;
+    wrapped.forEach((ln, i) => {
+      ctx.fillText(ln, padX, startY + i * lineH);
+    });
+
+    // 底部分割线 + 曲目落款
+    const footY = H - 208;
+    ctx.strokeStyle = th.rule;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padX, footY);
+    ctx.lineTo(W - padX, footY);
+    ctx.stroke();
+
+    ctx.fillStyle = th.ink;
+    ctx.font = '700 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const title = (curTrack && curTrack.name) ? curTrack.name : 'LIZI Air';
+    ctx.fillText(title.slice(0, 24), padX, footY + 68);
+
+    ctx.fillStyle = th.sub;
+    ctx.font = '500 26px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const artist = (curTrack && curTrack.artists) ? curTrack.artists : '粒子播放器';
+    const album = (curTrack && curTrack.album) ? ` · ${curTrack.album}` : '';
+    ctx.fillText((artist + album).slice(0, 34), padX, footY + 114);
+
+    // 右下角极简角标
+    const tag = 'LIZI';
+    ctx.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
+    const tw = ctx.measureText(tag).width;
+    const bw = tw + 34, bh = 42;
+    const bx = W - padX - bw, by = footY + 56;
+    ctx.fillStyle = th.badgeBg;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 999);
+    ctx.fill();
+    ctx.fillStyle = th.badgeInk;
+    ctx.fillText(tag, bx + 17, by + 29);
+  }
+
+  function renderLyricList() {
+    if (!lyricLines.length) {
+      linesEl.innerHTML = '<div class="line-empty">暂无同步歌词，可在下方自由输入</div>';
+      return;
+    }
+    linesEl.innerHTML = lyricLines.map((ln, idx) => {
+      const txt = typeof ln === 'string' ? ln : (ln && (ln.text || ln.lrc || ''));
+      if (!txt.trim()) return '';
+      return `<button class="line-item${selectedIdx.has(idx) ? ' sel' : ''}" type="button" data-idx="${idx}">${esc(txt.trim())}</button>`;
+    }).join('') || '<div class="line-empty">当前曲目暂无可用歌词</div>';
+  }
+
+  function syncSelectedToTextarea() {
+    const picked = Array.from(selectedIdx).sort((a, b) => a - b)
+      .map((i) => {
+        const ln = lyricLines[i];
+        return typeof ln === 'string' ? ln : (ln && (ln.text || ln.lrc || ''));
+      })
+      .map((s) => s.trim()).filter(Boolean);
+    if (picked.length) textEl.value = picked.join('\n');
+    drawCard();
+  }
+
+  async function refreshFromHost() {
+    const sdk = window.LiziSDK;
+    if (!sdk) {
+      statusEl.textContent = '独立预览';
+      drawCard();
+      return;
+    }
+    try {
+      const st = await sdk.getPlayerState();
+      if (st && st.track) {
+        curTrack = {
+          name: st.track.name || '未命名曲目',
+          artists: st.track.artists || '',
+          album: st.track.album || '',
+        };
+        titleEl.textContent = curTrack.name;
+        subEl.textContent = [curTrack.artists, curTrack.album].filter(Boolean).join(' · ') || '正在播放';
+      }
+      const lyr = await sdk.getLyrics();
+      lyricLines = (lyr && Array.isArray(lyr.lines)) ? lyr.lines : [];
+      selectedIdx.clear();
+      if (lyricLines.length) {
+        const base = Math.max(0, Number(lyr.active || 0));
+        for (let i = base; i < Math.min(lyricLines.length, base + 3); i++) {
+          const t = typeof lyricLines[i] === 'string' ? lyricLines[i] : (lyricLines[i] && lyricLines[i].text);
+          if (t && t.trim()) selectedIdx.add(i);
+        }
+        if (!selectedIdx.size) {
+          for (let i = 0; i < Math.min(lyricLines.length, 3); i++) selectedIdx.add(i);
+        }
+        renderLyricList();
+        syncSelectedToTextarea();
+      } else {
+        renderLyricList();
+        drawCard();
+      }
+      statusEl.textContent = '已联动播放器';
+    } catch (err) {
+      statusEl.textContent = '离线模式';
+      drawCard();
+    }
+  }
+
+  themesEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-theme]');
+    if (!btn) return;
+    curTheme = btn.dataset.theme;
+    themesEl.querySelectorAll('.tbtn').forEach((b) => b.classList.toggle('on', b === btn));
+    drawCard();
+  });
+
+  linesEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-idx]');
+    if (!btn) return;
+    const idx = Number(btn.dataset.idx);
+    if (selectedIdx.has(idx)) selectedIdx.delete(idx);
+    else if (selectedIdx.size < 6) selectedIdx.add(idx);
+    renderLyricList();
+    syncSelectedToTextarea();
+  });
+
+  textEl.addEventListener('input', drawCard);
+  document.getElementById('btn-sync').addEventListener('click', refreshFromHost);
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    selectedIdx.clear();
+    renderLyricList();
+  });
+  document.getElementById('btn-export').addEventListener('click', () => {
+    drawCard();
+    const a = document.createElement('a');
+    const safeName = String((curTrack && curTrack.name) || 'lizi-lyric-card').replace(/[\\/:*?"<>|]+/g, '_');
+    a.download = `${safeName}-卡片.png`;
+    a.href = cv.toDataURL('image/png');
+    a.click();
+  });
+
+  drawCard();
+  if (window.LiziSDK) {
+    window.LiziSDK.ready();
+    window.LiziSDK.onTrack(() => refreshFromHost());
+    refreshFromHost();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03T09:12:59.284Z",
+  "items": [
+    {
+      "id": "lyric-card",
+      "type": "tool",
+      "name": "歌词卡片",
+      "version": "1.0.0",
+      "desc": "联动当前播放曲目与歌词，点选任意句子生成 1080×1350 极简排版 PNG 歌词卡片（支持瑞士白纸 / 黑胶暗幕 / 雾灰玻璃）",
+      "author": "LIZI Official",
+      "category": "music",
+      "hostMode": "bridge",
+      "permissions": [
+        "player.read",
+        "lyric.read"
+      ],
+      "accent": "#14161a",
+      "packageUrl": "tools/lyric-card/index.html",
+      "sha256": "bf56506c6600073bad715c0c2316b29e2cf63546a797d4b01e46a2d535ebf7f7"
+    },
+    {
+      "id": "prism-horizon",
+      "type": "stage",
+      "name": "棱镜地平线",
+      "version": "1.0.0",
+      "desc": "极简建筑感棱镜折射光带舞台，实时响应音频低/中/高频与鼓点脉冲，支持三套色板与光带密度调节",
+      "author": "LIZI Official",
+      "category": "stage",
+      "hostMode": "stage",
+      "permissions": [],
+      "accent": "#2563eb",
+      "packageUrl": "stages/prism-horizon/index.html",
+      "sha256": "7084297061cb2aadf1ffcb0abeeb4fbd543bbd0127e9bc9cad4757991bbb2ceb"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>棱镜地平线 · LIZI 扩展形态</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0c0e14; }
+  #cv { display: block; width: 100vw; height: 100vh; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+(function(){
+  'use strict';
+
+  window.__stagePanel = {
+    title: '棱镜地平线',
+    hint: '极简建筑感棱镜折射光带与大字歌词排版，实时响应音频低/中/高频能量与鼓点脉冲。',
+    items: [
+      { key: 'palette', label: '色板', type: 'segment', def: 'aurora',
+        options: [
+          { v: 'aurora', t: '极光冷白' },
+          { v: 'amber', t: '日落琥珀' },
+          { v: 'cobalt', t: '暗夜青蓝' }
+        ] },
+      { key: 'beams', label: '光带密度', type: 'range', min: 3, max: 9, step: 1, def: 6 },
+      { key: 'shake', label: '节拍脉冲', type: 'switch', def: true }
+    ]
+  };
+  window.__liziShake = true;
+
+  const CFG = { palette: 'aurora', beams: 6, shake: true };
+  const PALETTES = {
+    aurora: { bg0: '#0b0d13', bg1: '#151926', hues: ['#8be9fd', '#c4b5fd', '#f472b6', '#f8fafc'], text: '#f8fafc', sub: 'rgba(248,250,252,0.52)' },
+    amber:  { bg0: '#120d0b', bg1: '#241712', hues: ['#fb923c', '#fbbf24', '#f43f5e', '#fff7ed'], text: '#fff7ed', sub: 'rgba(255,247,237,0.52)' },
+    cobalt: { bg0: '#070c17', bg1: '#10203a', hues: ['#38bdf8', '#60a5fa', '#2dd4bf', '#eff6ff'], text: '#eff6ff', sub: 'rgba(239,246,255,0.52)' }
+  };
+
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  let W = 1280, H = 720, dpr = 1;
+  let AT = 0, lastNow = 0, beatPulse = 0, readySent = false;
+  const LIVE = { level: 0, bass: 0, mid: 0, treble: 0 };
+  const S = { lines: [], idx: -1, t: 0, playing: true, frames: 0, err: '' };
+  let SONG = { name: '棱镜地平线', artists: 'LIZI Air' };
+
+  window.__stage = function(){
+    const ln = (S.idx >= 0 && S.lines[S.idx]) ? S.lines[S.idx] : null;
+    return {
+      lines: S.lines.length, idx: S.idx, t: S.t, playing: S.playing,
+      frames: S.frames, err: S.err, text: ln ? ln.text : ''
+    };
+  };
+
+  function sendReady(){
+    if (readySent) return;
+    readySent = true;
+    try { parent.postMessage({ __c100: 1, type: 'ready', payload: {} }, '*'); } catch {}
+  }
+
+  function resize(){
+    W = innerWidth || 1280;
+    H = innerHeight || 720;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    cv.width = Math.max(2, Math.round(W * dpr));
+    cv.height = Math.max(2, Math.round(H * dpr));
+  }
+  addEventListener('resize', resize);
+
+  function idxAt(t){
+    let lo = 0, hi = S.lines.length - 1, best = -1;
+    while (lo <= hi){
+      const m = (lo + hi) >> 1;
+      if (S.lines[m].t <= t + 0.03) { best = m; lo = m + 1; }
+      else hi = m - 1;
+    }
+    return best;
+  }
+
+  function wrapCenter(text, maxW, font){
+    ctx.font = font;
+    const chars = Array.from(String(text || ''));
+    const rows = [];
+    let cur = '';
+    for (const ch of chars){
+      if (ctx.measureText(cur + ch).width > maxW && cur){
+        rows.push(cur);
+        cur = ch;
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur) rows.push(cur);
+    return rows.slice(0, 3);
+  }
+
+  function draw(){
+    const pal = PALETTES[CFG.palette] || PALETTES.aurora;
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, pal.bg0);
+    bg.addColorStop(1, pal.bg1);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const horizonY = H * 0.56;
+    const energy = Math.min(1, LIVE.bass * 0.65 + LIVE.mid * 0.35 + (CFG.shake ? beatPulse * 0.55 : 0));
+
+    // 地平线折射光带
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const n = Math.max(3, Math.min(9, CFG.beams | 0));
+    for (let i = 0; i < n; i++){
+      const ratio = i / Math.max(1, n - 1);
+      const col = pal.hues[i % pal.hues.length];
+      const sway = Math.sin(AT * (0.55 + i * 0.17) + i * 1.4) * (18 + energy * 42);
+      const y = horizonY + (ratio - 0.5) * (96 + energy * 90) + sway * 0.35;
+      const thick = 26 + energy * 52;
+      const g = ctx.createLinearGradient(0, y - thick, 0, y + thick);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(0.5, col);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 0.14 + energy * 0.18;
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, y - thick);
+      ctx.quadraticCurveTo(W * 0.5, y - thick + sway, W, y - thick * 0.6);
+      ctx.lineTo(W, y + thick * 0.6);
+      ctx.quadraticCurveTo(W * 0.5, y + thick + sway, 0, y + thick);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 细地平线标尺
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.08, horizonY);
+    ctx.lineTo(W * 0.92, horizonY);
+    ctx.stroke();
+
+    // 歌词排版
+    const cur = (S.idx >= 0 && S.lines[S.idx]) ? S.lines[S.idx] : null;
+    const next = (S.idx >= 0 && S.lines[S.idx + 1]) ? S.lines[S.idx + 1] : null;
+    const mainText = (cur && cur.text) ? cur.text : (SONG.name || '棱镜地平线');
+    const subText = (next && next.text) ? next.text : (SONG.artists || 'LIZI Air');
+
+    const fs = Math.round(Math.max(26, Math.min(68, W * 0.048)));
+    const font = `700 ${fs}px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif`;
+    const rows = wrapCenter(mainText, W * 0.82, font);
+    const lh = Math.round(fs * 1.32);
+    const kick = CFG.shake ? (1 + beatPulse * 0.025) : 1;
+
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.44);
+    ctx.scale(kick, kick);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = font;
+    ctx.fillStyle = pal.text;
+    const startY = -((rows.length - 1) * lh) * 0.5;
+    rows.forEach((r, i) => ctx.fillText(r, 0, startY + i * lh));
+    ctx.restore();
+
+    if (subText){
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `500 ${Math.round(Math.max(14, fs * 0.34))}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+      ctx.fillStyle = pal.sub;
+      ctx.fillText(subText.slice(0, 46), W * 0.5, horizonY + 56);
+      ctx.restore();
+    }
+  }
+
+  function frame(now){
+    if (!lastNow) lastNow = now;
+    const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
+    lastNow = now;
+    AT += dt;
+    beatPulse *= Math.exp(-dt * 7.5);
+    S.idx = idxAt(S.t);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+    S.frames++;
+    if (!readySent) sendReady();
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('message', (ev) => {
+    const d = ev.data;
+    if (!d || d.__c100 !== 1) return;
+    const p = d.payload || {};
+    if (d.type === 'init'){
+      const song = p.song || {};
+      SONG = {
+        name: song.name ? String(song.name) : '棱镜地平线',
+        artists: Array.isArray(song.artists) ? song.artists.join(' / ') : String(song.artists || '')
+      };
+      S.lines = Array.isArray(p.lines)
+        ? p.lines.filter((l) => l && l.text).map((l) => ({ t: Number(l.t) || 0, text: String(l.text) })).sort((a, b) => a.t - b.t)
+        : [];
+      S.idx = -1;
+      if (typeof p.playing === 'boolean') S.playing = p.playing;
+    } else if (d.type === 'tick'){
+      if (Number.isFinite(Number(p.time))) S.t = Number(p.time);
+      if (typeof p.playing === 'boolean') S.playing = p.playing;
+    } else if (d.type === 'beat'){
+      if (CFG.shake) beatPulse = Math.max(beatPulse, Math.min(1, Number(p.level) || 0.5));
+    } else if (d.type === 'live'){
+      LIVE.level = Number(p.level) || 0;
+      LIVE.bass = Number(p.bass) || 0;
+      LIVE.mid = Number(p.mid) || 0;
+      LIVE.treble = Number(p.treble) || 0;
+    } else if (d.type === 'setting'){
+      if (p.key === 'palette' && PALETTES[p.value]) CFG.palette = p.value;
+      else if (p.key === 'beams') CFG.beams = Math.max(3, Math.min(9, Math.round(Number(p.value) || 6)));
+      else if (p.key === 'shake') { CFG.shake = !!p.value; window.__liziShake = CFG.shake; }
+    }
+  });
+
+  ['mousemove', 'touchmove', 'pointerdown'].forEach((ev) => {
+    addEventListener(ev, () => {
+      try { parent.postMessage({ __c100: 1, type: 'activity' }, '*'); } catch {}
+    }, { passive: true });
+  });
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      try { parent.postMessage({ __c100: 1, type: 'key', payload: { key: 'Space' } }, '*'); } catch {}
+      e.preventDefault();
+    }
+  });
+
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
