@@ -7,7 +7,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "notes": "新增启动后后台静默自动热更新（不弹窗、不打断听歌）；修复安卓更新推送 7 线国内镜像并发竞速",
+      "notes": "热更新补丁指纹进诊断日志与关于页小字，版本号保持 1.2.0 不变即可精准追踪补丁状态",
       "sources": [
         "public/index.html",
         "public/app.js",
@@ -234,6 +234,17 @@
         "public/tools-bg.css",
         "public/bg-sound.js",
         "public/bg-sound.css"
+      ]
+    },
+    {
+      "id": "ui-local-music",
+      "name": "本地音乐与 ID3v2 解析",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "notes": "完整支持 MP3 ID3v2（v2.2/v2.3/v2.4）歌名/歌手/专辑、内嵌封面与 USLT/SYLT 内嵌歌词（兼容 UTF-8/UTF-16/GBK）",
+      "sources": [
+        "public/local/**"
       ]
     },
     {

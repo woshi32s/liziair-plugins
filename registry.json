@@ -10,8 +10,8 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "70cfe52841897f30c97fa544cfa654f68de9b7cdea55d63d5c8954ea2b269316",
-      "notes": "新增启动后后台静默自动热更新（不弹窗、不打断听歌）；修复安卓更新推送 7 线国内镜像并发竞速",
+      "contentHash": "715c2cad16740f166a41be9e19d2cd0ba991e2de5ff90e8ae1fd47b45d187a7b",
+      "notes": "热更新补丁指纹进诊断日志与关于页小字，版本号保持 1.2.0 不变即可精准追踪补丁状态",
       "files": [
         {
           "target": "api.js",
@@ -28,8 +28,8 @@
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "2b558db58ff6dcb323f643dc02b33376fca0d4929c7524c118df7e1493630fd1",
-          "bytes": 1395483
+          "sha256": "cb4fc3967704364468580303c1a1a184f81070694fd01c96aae1854812d45692",
+          "bytes": 1400792
         },
         {
           "target": "index.html",
@@ -892,6 +892,36 @@
       ]
     },
     {
+      "id": "ui-local-music",
+      "name": "本地音乐与 ID3v2 解析",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.0",
+      "contentHash": "91cf71c2ec8639c4cbf16f405c5ef2a767a68ed6f1e9af1e7bf94253f5ed0b2c",
+      "notes": "完整支持 MP3 ID3v2（v2.2/v2.3/v2.4）歌名/歌手/专辑、内嵌封面与 USLT/SYLT 内嵌歌词（兼容 UTF-8/UTF-16/GBK）",
+      "files": [
+        {
+          "target": "local/lib.js",
+          "path": "modules/ui-local-music/local/lib.js",
+          "sha256": "8bd5a383a43d553d515935b1e3e5ef7ac013b0e309994d8d7c5441c9d6072408",
+          "bytes": 47595
+        },
+        {
+          "target": "local/local.css",
+          "path": "modules/ui-local-music/local/local.css",
+          "sha256": "af806e730db96408c23a13a56c4ae20b2f9e1a238675775adecb5cd7d0d8a130",
+          "bytes": 22056
+        },
+        {
+          "target": "local/scan.js",
+          "path": "modules/ui-local-music/local/scan.js",
+          "sha256": "f1e87fca075bbb3454e75fcc5293763eb9470c95937fb182ecf83e14320d5ff1",
+          "bytes": 3515
+        }
+      ]
+    },
+    {
       "id": "svc-qq",
       "name": "QQ 音乐音源适配",
       "scope": "services",
@@ -1012,5 +1042,5 @@
       ]
     }
   ],
-  "revision": 14
+  "revision": 15
 }
