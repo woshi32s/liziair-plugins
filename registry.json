@@ -41,7 +41,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "notes": "主界面、液态栏、播放器逻辑与样式热补丁（含 8 秒启动自检与异常自动回滚）",
       "files": [
         {
@@ -59,14 +59,14 @@
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "e5d7b66c00f71c6c0b99fa53dbe4d4aa66eb85570d953973e49bd888e7a5badc",
-          "bytes": 1385770
+          "sha256": "a14c7e3c9bfebea36c9432952cf508271de78a194750403384be7726a3089e00",
+          "bytes": 1385285
         },
         {
           "target": "index.html",
           "path": "modules/core-shell/index.html",
-          "sha256": "ff9cd286c780ee90b59b6a9bed9cf7b791af50e517ee0473a1f98e16cc3fc81a",
-          "bytes": 206794
+          "sha256": "471f2d423332b3665f92efb1e0de95ff4c931f3692520c7a2d6ebadc8742e6b9",
+          "bytes": 206793
         },
         {
           "target": "player.js",
@@ -632,6 +632,53 @@
       ]
     },
     {
+      "id": "ui-mobile",
+      "name": "手机端界面与触屏布局",
+      "scope": "ui",
+      "platform": "android",
+      "minAppVersion": "1.2.0",
+      "version": "1.2.1",
+      "notes": "Android 手机端主页面、胶囊抽屉比例与触屏适配样式",
+      "files": [
+        {
+          "target": "m/clean-ui.css",
+          "path": "modules/ui-mobile/m/clean-ui.css",
+          "sha256": "73e39bbcce72b6e9bfc5c0c24c39ed47df16b9b29f3481443bf5ea3a1dff9233",
+          "bytes": 4924
+        },
+        {
+          "target": "m/glide-select.css",
+          "path": "modules/ui-mobile/m/glide-select.css",
+          "sha256": "80d550faaaaf3db29b2190400db7f64c289d8f8b6ee166fddcf699eab3b0303d",
+          "bytes": 7528
+        },
+        {
+          "target": "m/glide-select.js",
+          "path": "modules/ui-mobile/m/glide-select.js",
+          "sha256": "c5fa8f18ae15d2dd4f28bbcd00529f4b3dff799548ac81261045f679bdb6b889",
+          "bytes": 31247
+        },
+        {
+          "target": "m/index.html",
+          "path": "modules/ui-mobile/m/index.html",
+          "sha256": "b2e727731fccac665195ae25429bbd755ce0dc1509f1d043214c3c8d6ac226d7",
+          "bytes": 201831
+        },
+        {
+          "target": "m/phone.css",
+          "path": "modules/ui-mobile/m/phone.css",
+          "sha256": "f254741ba0595881e1787a6461c75184c50f1dce28cd162f67d5ab4c03273819",
+          "bytes": 79470
+        },
+        {
+          "target": "m/phone.js",
+          "path": "modules/ui-mobile/m/phone.js",
+          "sha256": "2e065909760c05672bb1e45d97a9f5262af3650880a0fe8398d8b71b7f12fa30",
+          "bytes": 47114
+        }
+      ]
+    },
+    {
       "id": "ui-hall-bgfx",
       "name": "大厅背景与白噪音",
       "scope": "ui",
@@ -943,5 +990,5 @@
       ]
     }
   ],
-  "revision": 2
+  "revision": 3
 }

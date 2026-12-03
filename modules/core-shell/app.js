@@ -23186,51 +23186,35 @@
   })();
 
   /* ================================================================== *
-   * 沉浸首页新老用户自动分流（Phase 1）
-   *   - 已有显式 '1' / '0'：严格尊重用户选择，不做任何改动
-   *   - 未设置（null）且无历史存档痕迹（新用户）：默认开启液态沉浸胶囊（bottom-trio）
-   *   - 未设置（null）且有历史存档痕迹（老用户）：默认保持经典大厅，并记内存标记允许一次性温和试用邀约
+   * 播放页交互模式默认策略（v1.2+）：
+   *   - 所有人（含新用户与升级老用户）首次默认开启底部液态胶囊（bottom-trio）
+   *   - 一次性迁移标记 lizi.home.immersive.v12default = '1' 写入后，
+   *     用户在「设置 → 播放页底部胶囊」切回老版本经典顶栏将永久保留，不再被覆盖
    * ================================================================== */
   let _immHomeSplitResult = null;
   function resolveImmersiveHomeSplit() {
     if (_immHomeSplitResult) return _immHomeSplitResult;
     const KEY = 'lizi.home.immersive';
     const PICKER_KEY = 'lizi.imm.pickerMode';
-    const LEGACY_KEYS = [
-      'lizi.tour.v5',
-      'lizi.queue.v1',
-      'lizi.stageHistory',
-      'lizi.stage.edition',
-      'playMode',
-      'lizi.hall.plat',
-      'lizi.platvis',
-      'lizi.loginGuide.v1',
-    ];
-    const hasLegacyTrace = () => {
-      try {
-        for (let i = 0; i < LEGACY_KEYS.length; i++) {
-          if (localStorage.getItem(LEGACY_KEYS[i]) !== null) return true;
-        }
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith('lizi.stageSettings.')) return true;
-        }
-      } catch { /* 隐私模式或无存储权限 */ }
-      return false;
-    };
+    const V12_DEFAULT_KEY = 'lizi.home.immersive.v12default';
 
     try {
+      const migrated = localStorage.getItem(V12_DEFAULT_KEY) === '1';
+      if (!migrated) {
+        try {
+          localStorage.setItem(KEY, '1');
+          localStorage.setItem(PICKER_KEY, 'bottom-trio');
+          localStorage.setItem(V12_DEFAULT_KEY, '1');
+        } catch { /* ignore */ }
+        _immHomeSplitResult = { enabled: true, isReturningLegacy: false };
+        return _immHomeSplitResult;
+      }
       const saved = localStorage.getItem(KEY);
       if (saved === '1' || saved === '0') {
         _immHomeSplitResult = {
           enabled: saved === '1',
-          isReturningLegacy: saved === '0' && hasLegacyTrace(),
+          isReturningLegacy: false,
         };
-        return _immHomeSplitResult;
-      }
-      if (hasLegacyTrace()) {
-        try { localStorage.setItem(KEY, '0'); } catch { /* ignore */ }
-        _immHomeSplitResult = { enabled: false, isReturningLegacy: true };
         return _immHomeSplitResult;
       }
       try {
@@ -23240,7 +23224,7 @@
       _immHomeSplitResult = { enabled: true, isReturningLegacy: false };
       return _immHomeSplitResult;
     } catch {
-      _immHomeSplitResult = { enabled: false, isReturningLegacy: false };
+      _immHomeSplitResult = { enabled: true, isReturningLegacy: false };
       return _immHomeSplitResult;
     }
   }

@@ -193,6 +193,22 @@
       ]
     },
     {
+      "id": "ui-mobile",
+      "name": "手机端界面与触屏布局",
+      "scope": "ui",
+      "platform": "android",
+      "minAppVersion": "1.2.0",
+      "notes": "Android 手机端主页面、胶囊抽屉比例与触屏适配样式",
+      "sources": [
+        "public/m/index.html",
+        "public/m/phone.css",
+        "public/m/phone.js",
+        "public/m/clean-ui.css",
+        "public/m/glide-select.css",
+        "public/m/glide-select.js"
+      ]
+    },
+    {
       "id": "ui-hall-bgfx",
       "name": "大厅背景与白噪音",
       "scope": "ui",
