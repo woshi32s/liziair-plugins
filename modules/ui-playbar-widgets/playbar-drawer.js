@@ -11,13 +11,12 @@
   'use strict';
 
   const STORAGE_KEY = 'lizi.imm.pinnedTools.v1';
-  const MAX_PINNED = 6;
+  const MAX_PINNED = 5;
   const DEFAULT_PINNED = [
     'imm-play-like',
     'imm-play-audio',
     'imm-play-mode',
     'imm-play-queue',
-    'imm-play-sing',
     'imm-play-mute',
   ];
   const LABELS = {

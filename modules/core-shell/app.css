@@ -9877,13 +9877,9 @@ span.pstrip__crumb-seg { cursor: default; }
 }
 .hall-stage__i.is-on .hall-stage__n { color: oklch(96% .004 270 / .92); }
 .hall-stage__id {
-  flex: none;
-  font-family: var(--font-mono, monospace);
-  font-size: calc(12px * var(--plat-scale, 1));
-  letter-spacing: .03em;
-  color: oklch(94% .004 270 / .28);
+  display: none;
 }
-/* 收藏星：默认隐身，hover / focus 才出现；已收藏常驻但压得很低 */
+/* 收藏星：默认直接显示（不再仅悬浮时才出现） */
 .hall-stage__star {
   position: absolute;
   z-index: 4;
@@ -9896,8 +9892,8 @@ span.pstrip__crumb-seg { cursor: default; }
   border: 0;
   border-radius: 0;
   background: none;
-  color: oklch(96% .004 270 / .62);
-  opacity: 0;
+  color: oklch(96% .004 270 / .68);
+  opacity: .62;
   cursor: pointer;
   transition: opacity 140ms var(--ease-out), color 140ms var(--ease-out);
 }
@@ -9909,8 +9905,8 @@ span.pstrip__crumb-seg { cursor: default; }
   stroke-linejoin: round;
 }
 .hall-stage__cell:hover .hall-stage__star,
-.hall-stage__star:focus-visible { opacity: .9; }
-.hall-stage__star.is-fav { opacity: .5; }
+.hall-stage__star:focus-visible { opacity: .95; }
+.hall-stage__star.is-fav { opacity: .92; }
 .hall-stage__cell:hover .hall-stage__star.is-fav { opacity: .95; }
 .hall-stage__star.is-fav path { fill: currentColor; fill-opacity: .22; }
 .hall-stage__star:hover { opacity: 1; color: oklch(98% .004 270 / .95); }

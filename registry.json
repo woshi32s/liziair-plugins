@@ -41,7 +41,7 @@
       "scope": "core",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "notes": "「更多」恢复原版干净暗色卡片外观，仅保留温柔上方垂落入场与轻柔悬浮/点击动效",
       "files": [
         {
@@ -53,8 +53,8 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "23101f1a02d52ee96eab67b63efded4bd7f357d0122a360cc2d16daaf7a8718f",
-          "bytes": 530093
+          "sha256": "532cff70da5e2c01399012239b6df9454578e784eb5d94a003316608487e3990",
+          "bytes": 529927
         },
         {
           "target": "app.js",
@@ -483,7 +483,7 @@
       "scope": "ui",
       "platform": "all",
       "minAppVersion": "1.2.0",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "notes": "底栏抽屉、播放布局、定时关闭、唤醒音量与播放队列",
       "files": [
         {
@@ -495,8 +495,8 @@
         {
           "target": "playbar-drawer.js",
           "path": "modules/ui-playbar-widgets/playbar-drawer.js",
-          "sha256": "f4abb0320453972478fdd9670ca413d21057094b851295b8a2422b74e9d76a79",
-          "bytes": 15597
+          "sha256": "3a7062faf3c08e2e5b39f72deb2cfab136bea384089a80b521e811a42c8d9e66",
+          "bytes": 15576
         },
         {
           "target": "player-layouts/player-layouts.css",
@@ -990,5 +990,5 @@
       ]
     }
   ],
-  "revision": 8
+  "revision": 9
 }
