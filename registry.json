@@ -10,7 +10,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "3e17fe491140e2d83d6dd3d97f3339dd6f55147559301ef5170b7e565ab05213",
+      "contentHash": "1fa2234c68dc2f1f3f3a032b90d164805386e7fd87616b46a00bce62c49df80b",
       "notes": "热更新补丁指纹进诊断日志与关于页小字，版本号保持 1.2.0 不变即可精准追踪补丁状态",
       "files": [
         {
@@ -28,20 +28,20 @@
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "0c4ae42d274972dc3cb332c94184c844887094ff7e4c8046475ad95a947798ec",
-          "bytes": 1401516
+          "sha256": "e5f3540e1df65de5d79af8b969fcda01b636090b1010a07d37ce7e99e8ed7b2d",
+          "bytes": 1405081
         },
         {
           "target": "index.html",
           "path": "modules/core-shell/index.html",
-          "sha256": "471f2d423332b3665f92efb1e0de95ff4c931f3692520c7a2d6ebadc8742e6b9",
-          "bytes": 206793
+          "sha256": "7536e1af73527aa9c1e54973bc3ace85b59826bf60a7f176f94d377117b593a2",
+          "bytes": 207127
         },
         {
           "target": "player.js",
           "path": "modules/core-shell/player.js",
-          "sha256": "d3fe471fe315592379354b62c6bf668d3eae350ab85d3ff42b992a0956821b13",
-          "bytes": 71323
+          "sha256": "041a9431c2ad2ba119ec4add616d39f4f9f0383f7b5471c011074180870bfacf",
+          "bytes": 74405
         },
         {
           "target": "tokens.css",
@@ -346,7 +346,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "538e1df49140ca09a9d1f3addc62cab37436b2abb4f16fe115daea0ba99ed46a",
+      "contentHash": "67916878d847a599fbf60d43500d5cd8c83078b5f57dc845e3cae0a1ffb90612",
       "notes": "专辑、歌手、歌单与本地曲库浏览模块",
       "files": [
         {
@@ -370,8 +370,8 @@
         {
           "target": "pages/local.js",
           "path": "modules/myalbums/pages/local.js",
-          "sha256": "7cdfc041ba9a1d5812d58ad389901f1ce4698e97b01023d6935f87de8bfc5e55",
-          "bytes": 23010
+          "sha256": "fdc7e1a1b296b914bcde8a26b4be4c6c6e119f04a10fa6d7a37a10279c7ab154",
+          "bytes": 25361
         },
         {
           "target": "pages/myalbums.js",
@@ -622,7 +622,7 @@
       "platform": "android",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "dcc89373473b92051811e57025ecbeb9cb7737c1241d3d0064fdf5f9c986d225",
+      "contentHash": "75cdef0861fc1b3f03ab5430438475932d21581c819031d3238ab8406997a980",
       "notes": "Android 手机端主页面、胶囊抽屉比例与触屏适配样式",
       "files": [
         {
@@ -646,8 +646,8 @@
         {
           "target": "m/index.html",
           "path": "modules/ui-mobile/m/index.html",
-          "sha256": "b2e727731fccac665195ae25429bbd755ce0dc1509f1d043214c3c8d6ac226d7",
-          "bytes": 201831
+          "sha256": "13b93675dc024f3e035acde0609d77138728cbcca31958d067b4a435751ce9d1",
+          "bytes": 202165
         },
         {
           "target": "m/phone.css",
@@ -898,14 +898,14 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "3d14250dbb2953e64253a1bf6e73e0f2b9088f7f526d920c51336ed1466b2cec",
+      "contentHash": "b6d5d86d593b35a2d50c15b049255aeed0027fb61cc5a8eb86b1868609d8a9ba",
       "notes": "完整支持 MP3 ID3v2（v2.2/v2.3/v2.4）歌名/歌手/专辑、内嵌封面与 USLT/SYLT 内嵌歌词（兼容 UTF-8/UTF-16/GBK）",
       "files": [
         {
           "target": "local/lib.js",
           "path": "modules/ui-local-music/local/lib.js",
-          "sha256": "b0b411089ffa397efc94054d7c608a98147729515b6fa6413f350a77866b5223",
-          "bytes": 50702
+          "sha256": "fdd3cf4cb5ce0ce123a86e206abf17face76ca020277b61bb9a84651cbb1019e",
+          "bytes": 52433
         },
         {
           "target": "local/local.css",
@@ -1042,5 +1042,5 @@
       ]
     }
   ],
-  "revision": 16
+  "revision": 17
 }
