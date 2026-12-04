@@ -10,7 +10,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "2629b489a899658a4efcdc785b2893a1427873b0faeeacb98ce9d3a91351c2cf",
+      "contentHash": "e5f74d6a0d8e14f86e6eb7a09b86e9d2bb6858689a986ed77d4f409c47a702d7",
       "notes": "热更新补丁指纹进诊断日志与关于页小字，版本号保持 1.2.0 不变即可精准追踪补丁状态",
       "files": [
         {
@@ -22,14 +22,14 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "de74c76d32e332eeb7116fc3bc90271f8f508a306fc9dde6469f17beeac8022b",
-          "bytes": 532958
+          "sha256": "4c84e85d0d0c1c29eaa931a7e25fd740e2c53a3731306eb165862e158d84b020",
+          "bytes": 532695
         },
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "2117cf77834e58836beb3533cb8e67ecd0d5dfb0b95ed85b4977ab73dcf44248",
-          "bytes": 1411605
+          "sha256": "156e9933f7cdeabcb9f1576f37b937b446e41eb8b9f4cd0088d636a4536b4648",
+          "bytes": 1411674
         },
         {
           "target": "index.html",
@@ -622,7 +622,7 @@
       "platform": "android",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "75cdef0861fc1b3f03ab5430438475932d21581c819031d3238ab8406997a980",
+      "contentHash": "6cfdd226701f182e2bbc09eaf2ce54ca17737b2fc6cd2767feb9944938ceac19",
       "notes": "Android 手机端主页面、胶囊抽屉比例与触屏适配样式",
       "files": [
         {
@@ -652,8 +652,8 @@
         {
           "target": "m/phone.css",
           "path": "modules/ui-mobile/m/phone.css",
-          "sha256": "13fe59a07ef8b5be7c88036b00eacc0e6de5146a80dcd7cc6d92b575e8f05add",
-          "bytes": 79582
+          "sha256": "158326c90696d97239f73bb2d8d4e0383e981e68801efe2ffdf71e4a6eeb97a2",
+          "bytes": 77440
         },
         {
           "target": "m/phone.js",
@@ -700,7 +700,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "131124c14d7ad49b43dca3435508212c6a8c1f4d243e1995b31f70d2a6b664ff",
+      "contentHash": "c4b34bd504540699b54e4013c70c3178aea0a25cc61ac6243655704aca69ec48",
       "notes": "大厅动效背景、工具背景与氛围白噪音",
       "files": [
         {
@@ -850,8 +850,8 @@
         {
           "target": "hall/option-wheel.js",
           "path": "modules/ui-hall-bgfx/hall/option-wheel.js",
-          "sha256": "73f6d9b02affdc4f8c0d4614108bf89ced0e3e10cc85e1e213d3b1b37b193362",
-          "bytes": 10100
+          "sha256": "b73532ff5f01503edf6fb40a5ab5988a95a55dfbb2d7ea7bb7c6ad9f32dc5746",
+          "bytes": 11076
         },
         {
           "target": "hall/pixel-card.js",
@@ -1042,5 +1042,5 @@
       ]
     }
   ],
-  "revision": 20
+  "revision": 21
 }
