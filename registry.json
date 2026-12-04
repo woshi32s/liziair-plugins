@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "items": [],
   "modules": [
     {
@@ -286,20 +286,20 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "0e47943c55cf8884c5a201340c45caca7a980a035615be043b8c16dc32920a52",
+      "contentHash": "d0cdd2eb07cc5d13c12a9ccdb2b8adbac54bc79fe777256c59a2de917f1a35ed",
       "notes": "视觉参数与创作面板",
       "files": [
         {
           "target": "studio/studio.css",
           "path": "modules/studio/studio/studio.css",
-          "sha256": "e24795e143419ee7d921bba5a6086c021c812a532a0afd9cb21a2aa700d26a24",
-          "bytes": 26362
+          "sha256": "8dbc8a513315fca2027ba98f448c9cc7f1a4cc693d10af61330ac1c1e0a27810",
+          "bytes": 26785
         },
         {
           "target": "studio/studio.js",
           "path": "modules/studio/studio/studio.js",
-          "sha256": "d8be43020601f4b553e93dae519ee9d4785b43889c001adf160d6924956f8714",
-          "bytes": 94613
+          "sha256": "7eb0bbbff391fb331051350fd3e3172121c0bbaf5fbc394a4c9d9ae2e5ca1f80",
+          "bytes": 94723
         }
       ]
     },
@@ -1042,5 +1042,5 @@
       ]
     }
   ],
-  "revision": 18
+  "revision": 19
 }
