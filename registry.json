@@ -10,7 +10,7 @@
       "platform": "all",
       "minAppVersion": "1.2.0",
       "version": "1.2.0",
-      "contentHash": "5c23e17bb7406f48497a4410cbe7aec689989f04b48ecc1dbf800675bfa4027a",
+      "contentHash": "2629b489a899658a4efcdc785b2893a1427873b0faeeacb98ce9d3a91351c2cf",
       "notes": "热更新补丁指纹进诊断日志与关于页小字，版本号保持 1.2.0 不变即可精准追踪补丁状态",
       "files": [
         {
@@ -22,14 +22,14 @@
         {
           "target": "app.css",
           "path": "modules/core-shell/app.css",
-          "sha256": "a27babb40bae066808c2c7eacc4672ffb0a4d4c7368ef113823ea6e0658ee971",
-          "bytes": 530909
+          "sha256": "de74c76d32e332eeb7116fc3bc90271f8f508a306fc9dde6469f17beeac8022b",
+          "bytes": 532958
         },
         {
           "target": "app.js",
           "path": "modules/core-shell/app.js",
-          "sha256": "e5f3540e1df65de5d79af8b969fcda01b636090b1010a07d37ce7e99e8ed7b2d",
-          "bytes": 1405081
+          "sha256": "2117cf77834e58836beb3533cb8e67ecd0d5dfb0b95ed85b4977ab73dcf44248",
+          "bytes": 1411605
         },
         {
           "target": "index.html",
@@ -1042,5 +1042,5 @@
       ]
     }
   ],
-  "revision": 19
+  "revision": 20
 }
