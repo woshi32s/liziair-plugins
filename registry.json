@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-20",
   "items": [],
   "modules": [
     {
@@ -301,7 +301,8 @@
           "sha256": "7eb0bbbff391fb331051350fd3e3172121c0bbaf5fbc394a4c9d9ae2e5ca1f80",
           "bytes": 94723
         }
-      ]
+      ],
+      "maxAppVersion": "1.2.99"
     },
     {
       "id": "lab",
@@ -397,7 +398,8 @@
           "sha256": "3dff5d0f8d4d6f108d9a3184d21792a805ddb595a2d2a0b618d5294cd17ebdae",
           "bytes": 3976
         }
-      ]
+      ],
+      "maxAppVersion": "1.2.99"
     },
     {
       "id": "migrate",
@@ -919,7 +921,8 @@
           "sha256": "f1e87fca075bbb3454e75fcc5293763eb9470c95937fb182ecf83e14320d5ff1",
           "bytes": 3515
         }
-      ]
+      ],
+      "maxAppVersion": "1.2.99"
     },
     {
       "id": "svc-qq",
@@ -1042,5 +1045,5 @@
       ]
     }
   ],
-  "revision": 21
+  "revision": 22
 }
