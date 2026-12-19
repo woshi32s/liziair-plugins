@@ -83,7 +83,105 @@ window.LIZI_PLUGINS = (() => {
     return data;
   }
 
+  /* 选装的「每首歌随机换形态」使用宿主内置动作，沙箱只读写自身开关。
+     不授予扩展访问宿主 DOM、切歌或任意加载页面的权限。 */
+  const randomStage = (() => {
+    const id = 'random-stage';
+    const key = 'lizi.plugin.data.' + id + '.enabled';
+    let enabled = true;
+    try { enabled = localStorage.getItem(key) !== 'false'; } catch { /* 仅本次有效 */ }
+    let row, button, bound = false, last = '', pending = '';
+    const matches = p => p && p.type === 'tool' && p.id === id && p.hostMode === 'bridge';
+    const active = () => !window.__LIZI_LITE__ && installed.some(p => matches(p) && p.enabled !== false);
+    function trackKey(t) {
+      if (!t) return '';
+      const source = t.source || 'netease';
+      const value = source === 'qq' ? (t.mid || t.id) : (t.id ?? t.mid);
+      if (value != null && value !== '') return JSON.stringify([source, String(value)]);
+      return t.name ? JSON.stringify([source, t.name, t.artists || t.artist, t.album, t.duration]) : '';
+    }
+    function bind(player) {
+      if (bound || !player || typeof player.on !== 'function') return;
+      bound = true;
+      const state = player.state || {};
+      last = trackKey(state.queue?.[state.index]);
+      // 换歌时还没取得音源。等新曲真正开播后再换，跳过空链接和中途取消的请求。
+      player.on('trackchange', () => { pending = ''; cancel(); });
+      player.on('source', data => { pending = data && !data.empty ? trackKey(data.track) : ''; });
+      player.on('playstate', playing => {
+        if (!playing || !pending) return;
+        const changed = pending !== last;
+        last = pending;
+        pending = '';
+        if (!changed || !enabled || !active()) return;
+        // 留在曲库、设置等页面时，只为最新一首歌保留一次待切换操作。
+        if (!observer) {
+          observer = new MutationObserver(apply);
+          observer.observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+          document.addEventListener('visibilitychange', apply);
+        }
+        apply();
+      });
+    }
+    let observer = null;
+    function cancel() {
+      if (!observer) return;
+      observer.disconnect();
+      observer = null;
+      document.removeEventListener('visibilitychange', apply);
+    }
+    function apply() {
+      if (!observer || document.hidden || !['stage', 'now'].includes(document.body.dataset.view)) return;
+      cancel();
+      if (!enabled || !active()) return;
+      const catalog = window.__liziStageCatalog;
+      if (!catalog) return;
+      const current = catalog.current()?.id;
+      const choices = catalog.list().filter(s => s && !s.user && !s.ext && !s.game &&
+        /^\d+$/.test(s.id) && s.id !== current && /^stages\/[^/]+\.html(?:\?v=\d+)?$/.test(s.url));
+      if (!choices.length) return;
+      const choice = choices[Math.floor(Math.random() * choices.length)];
+      document.dispatchEvent(new CustomEvent('lizi:apply-stage', { detail: { id: choice.id } }));
+    }
+    function setEnabled(value) {
+      if (!value) cancel();
+      enabled = value;
+      if (button) button.setAttribute('aria-checked', String(enabled));
+      try { localStorage.setItem(key, String(enabled)); return true; } catch { return false; }
+    }
+    function sync() {
+      if (!active()) {
+        cancel();
+        row?.remove();
+        row = button = null;
+        return;
+      }
+      bind(window.Player);
+      const anchor = document.getElementById('now-layout-picker');
+      if (!anchor || row?.isConnected) return;
+      row = document.createElement('div');
+      row.className = 'setpage__row setpage__row--switch';
+      row.innerHTML = `
+        <span class="setpage__label-group">
+          <span class="setpage__label">每首歌随机换形态</span>
+          <span class="setpage__hint" id="set-random-stage-hint">切歌时，传统播放页和形态页都会随机切换到不同的内置形态</span>
+        </span>
+        <button class="setpage__switch" id="set-random-stage" type="button" role="switch"
+                aria-label="每首歌随机换形态" aria-describedby="set-random-stage-hint">
+          <span class="setpage__switch-knob" aria-hidden="true"></span>
+        </button>`;
+      button = row.querySelector('button');
+      button.setAttribute('aria-checked', String(enabled));
+      button.addEventListener('click', () => {
+        if (!setEnabled(!enabled)) row.querySelector('.setpage__hint').textContent = '无法保存，开关仅本次有效';
+      });
+      anchor.after(row);
+    }
+    return { matches, active, sync, setEnabled, get enabled() { return enabled; } };
+  })();
+
   function dispatchChange() {
+    randomStage.sync();
     try {
       document.dispatchEvent(new CustomEvent('lizi:plugins', {
         detail: { installed: installed.slice() },
@@ -153,6 +251,11 @@ window.LIZI_PLUGINS = (() => {
 
   async function handleBridgeAction(plugin, action, payload) {
     const P = window.Player || null;
+    if (randomStage.matches(plugin) && payload?.key === 'randomStage') {
+      if (!randomStage.active()) throw new Error('插件未启用');
+      if (action === 'storage.get') return randomStage.enabled;
+      if (action === 'storage.set' && typeof payload.val === 'boolean') return randomStage.setEnabled(payload.val);
+    }
     if (action === 'storage.get') {
       const k = `lizi.plugin.data.${plugin.id}.${String((payload && payload.key) || '')}`;
       try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; }

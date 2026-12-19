@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每首歌随机换形态</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f6;color:#18191d;font:16px/1.65 system-ui,sans-serif}
+main{width:min(520px,90%);margin:clamp(20px,10vh,96px) auto;background:white;border:1px solid #e6e7e9;border-radius:24px;padding:clamp(20px,5vw,38px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(18px,4vw,24px);margin:0;line-height:1.4}
+p{margin:16px 0 0;color:#5d626c}
+small{display:block;font-size:14px;color:#595e66;border-top:1px solid #eceef0;padding-top:16px;margin-top:22px}
+button{flex:none;cursor:pointer;border:0;padding:4px;border-radius:20px;width:54px;background:#c0c5cd}
+button::before{display:block;content:'';width:24px;height:24px;border-radius:50%;background:white;transition:transform .18s}
+button[aria-checked=true]{background:#15161a}button[aria-checked=true]::before{transform:translateX(22px)}
+button:focus-visible{outline:3px solid #4788df;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>每首歌随机换形态</h1>
+    <button hidden type="button" role="switch" aria-label="每首歌随机换形态" aria-checked="false"></button>
+  </header>
+  <p>在传统播放页或形态页切歌，新歌开始播放时自动换一个内置形态。浏览其他页面时，等你回到播放画面再切换。</p>
+  <p>暂停、拖动进度和单曲循环都保留当前形态。关闭这个窗口后，开关仍然有效。</p>
+  <small role="status">适用于 LIZI Air 1.3.0 普通版。请先在「设置 → 更新」检查并安装扩展中心热更新，点「立即刷新生效」后再打开本插件。</small>
+</main>
+<script>
+const button = document.querySelector('button');
+const statusLine = document.querySelector('small');
+function paint(on) {
+  button.hidden = false;
+  button.setAttribute('aria-checked', String(on));
+  statusLine.textContent = (on ? '已开启' : '已关闭') + '。也可以在「设置 → 播放与画面 → 播放页排版」切换。';
+}
+if (window.LiziSDK) {
+  LiziSDK.storageGet('randomStage').then(value => {
+    if (typeof value === 'boolean') paint(value);
+  }).catch(() => {});
+  button.addEventListener('click', async () => {
+    const next = button.getAttribute('aria-checked') !== 'true';
+    button.disabled = true;
+    try {
+      const saved = await LiziSDK.storageSet('randomStage', next);
+      paint(next);
+      if (!saved) statusLine.textContent = '无法保存，开关仅本次有效。';
+    } catch {
+      statusLine.textContent = '开关未同步，请重新打开插件。';
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
