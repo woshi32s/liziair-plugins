@@ -1062,7 +1062,47 @@
           "bytes": 35111
         }
       ]
+    },
+    {
+      "id": "ui-cover-130",
+      "name": "本地音乐封面修复",
+      "scope": "ui",
+      "platform": "all",
+      "minAppVersion": "1.3.0",
+      "maxAppVersion": "1.3.0",
+      "version": "1.3.0",
+      "build": "2026-12-20.3",
+      "contentHash": "0e4c4829f44efbf2dce52e9d0917d118eb5d27da9d16b2088624413d01be09fb",
+      "notes": "补读大尺寸 FLAC 封面和文件尾部 M4A 封面，手动换图同步刷新播放页。",
+      "files": [
+        {
+          "target": "local/lib.js",
+          "path": "modules/ui-cover-130/local/lib.js",
+          "sha256": "8a7f405e326801a96631edcd9ec1d9dbe45c26acfb290e589e95a445239d651b",
+          "bytes": 54539
+        }
+      ]
+    },
+    {
+      "id": "ui-landscape-130",
+      "name": "横屏形态与播放页",
+      "scope": "ui",
+      "platform": "android",
+      "minAppVersion": "1.3.0",
+      "maxAppVersion": "1.3.0",
+      "version": "1.3.0",
+      "build": "2026-12-20.3",
+      "contentHash": "c8f90020c606478c0dbb9c217bb3a3b36db344b4d3e51043c207fc1c3f265fd1",
+      "notes": "扩大形态列表可滑区域，分开横屏封面、标题与播放控制。",
+      "files": [
+        {
+          "target": "m/phone.css",
+          "path": "modules/ui-landscape-130/m/phone.css",
+          "sha256": "cd2049c4e8d585867da1a8c9c38b085693e5cfd8339df4e32594d8e9576953ae",
+          "bytes": 88036
+        }
+      ]
     }
   ],
-  "revision": 23
+  "revision": 24
 }
