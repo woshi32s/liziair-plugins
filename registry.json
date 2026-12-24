@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-24",
   "items": [
     {
       "id": "random-stage",
@@ -1102,7 +1102,33 @@
           "bytes": 88036
         }
       ]
+    },
+    {
+      "id": "ui-christmas-save-130",
+      "name": "圣诞贺卡下载修复",
+      "scope": "ui",
+      "platform": "android",
+      "minAppVersion": "1.3.0",
+      "maxAppVersion": "1.3.0",
+      "version": "1.3.0",
+      "build": "2026-12-24.1",
+      "contentHash": "cab1115afb8526cb72a60759d16fedc9a87b319d20c3e7af708dceb2cd6da969",
+      "notes": "修复贺卡下载后找不到文件的问题。请在系统浏览器点「下载 HTML」，通过浏览器下载记录查看。",
+      "files": [
+        {
+          "target": "m/phone.js",
+          "path": "modules/ui-christmas-save-130/m/phone.js",
+          "sha256": "0cfb8d661bbf39c6f5be0fe35a596c2b5cd7635bbccb4df0280db3b07c702941",
+          "bytes": 51938
+        },
+        {
+          "target": "m/christmas-save.html",
+          "path": "modules/ui-christmas-save-130/m/christmas-save.html",
+          "sha256": "f3a53887acfc9ccce513321b1a4bb662fa61e8a5b37efcef472f8379c69fecf6",
+          "bytes": 3380
+        }
+      ]
     }
   ],
-  "revision": 24
+  "revision": 25
 }

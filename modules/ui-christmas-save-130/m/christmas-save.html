@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>圣诞贺卡 · 粒子</title>
+<style>body{margin:0;background:radial-gradient(ellipse at top,#105045,#041124);color:#fff0ca;font:16px/1.7 system-ui;text-align:center;min-height:100vh;display:grid;place-items:center}main{padding:24px;max-width:24em;overflow-wrap:anywhere}button{border:0;border-radius:32px;background:#ffe5ab;color:#30241a;font:600 18px system-ui;padding:14px 32px}button:disabled{opacity:.55}</style></head>
+<body><main><h1>圣诞贺卡</h1><p></p><button disabled>下载 HTML</button><div role="status">正在从粒子读取贺卡，请保持应用运行。</div></main>
+<script>
+(async () => {
+  const button = document.querySelector('button'), message = document.querySelector('[role=status]');
+  const fragment = location.hash;
+  history.replaceState(null,'',location.pathname);
+  let card;
+  try {
+    if (!fragment.startsWith('#save-card=') || fragment.length > 24000) throw Error();
+    const data = JSON.parse(decodeURIComponent(fragment.slice(11)));
+    card = {};
+    for (const key of ['recipient','sender','greeting','blessing','signature']) {
+      if (typeof data[key] !== 'string' || data[key].length > 512) throw Error();
+      card[key] = data[key];
+    }
+    if (!card.recipient.trim()) throw Error();
+    document.querySelector('p').textContent = '给' + card.recipient + '的圣诞贺卡';
+  } catch {
+    message.textContent = '贺卡信息已失效，请返回粒子重新打开下载页。';
+    return;
+  }
+  try {
+    const response = await fetch('/lizi-christmas.html',{mode:'same-origin',redirect:'error'});
+    if (!response.ok) throw Error();
+    const template = await response.text();
+    const marker = '<script id="cardData" type="application/json">null<\/script>';
+    if (!template.includes(marker) || !template.includes('id="program"')) throw Error();
+    const text = JSON.stringify(card).replace(/[<>&\u2028\u2029]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4,'0'));
+    const title = card.recipient.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const html = template.replace(marker, () => marker.replace('null', () => text)).replace(/<title>.*?<\/title>/, () => '<title>给' + title + '的圣诞信</title>');
+    const file = new Blob([html],{type:'text/html;charset=utf-8'});
+    button.onclick = () => {
+      try {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file);
+        link.download = '给' + (card.recipient.replace(/[\\/:*?"<>|\u202a-\u202e]/g,'').trim() || '你') + '的圣诞贺卡.html';
+        document.body.append(link);
+        setTimeout(() => URL.revokeObjectURL(link.href),90000);
+        link.click();
+        link.remove();
+        message.textContent = '已请求下载，请查看浏览器的下载记录。取消或失败后可再次点击。';
+      } catch { message.textContent = '下载失败，请检查浏览器下载权限后重试。'; }
+    };
+    button.disabled = false;
+    message.textContent = '点击保存后，请在浏览器的下载记录或文件管理的「下载」目录查看。';
+  } catch { message.textContent = '未能读取贺卡，请返回粒子重新打开下载页。'; }
+})();
+</script></body></html>
